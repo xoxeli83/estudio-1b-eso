@@ -1258,7 +1258,7 @@ async function amigos(){
 /* Carrera */
 function correr(C,V,sel,prueba,net){
  document.body.classList.add('cr-dark');scrollTo(0,0);
- const g0=gLoad();const segs=pista(C),N=segs.length,L=N*SEG,LAPS=Math.max(2,Math.round(5000/(N*DS))),VM=C.v,mp=trazado(C).map,bg=rend()?null:fondo(C);
+ const g0=gLoad();const segs=pista(C),N=segs.length,L=N*SEG,LAPS=3,VM=C.v,mp=trazado(C).map,bg=rend()?null:fondo(C);
  app.innerHTML=`<div class="cr-j"><div class="cr-v" id="cr-v"><canvas id="cr-c" aria-label="Carrera"></canvas><button id="cr-son" aria-label="Activar o quitar el sonido">${SND.icono()}</button></div>
  <div class="cr-ctl"><div id="cr-joy" role="application" aria-label="Volante"><i></i></div><button id="cr-hop" aria-label="Saltar y derrapar"><span>🦘</span><small>SALTO</small></button><div class="cr-at">${sel.map((k,i)=>`<button class="cr-a" data-i="${i}" aria-label="${ATK[k].n}"><span>${ATK[k].e}</span><small>${i+1}</small><i></i></button>`).join('')}${[...Array(Math.max(0,3-sel.length))].map(()=>`<button class="cr-a cr-nope" disabled aria-label="Ataque bloqueado"><span>🔒</span></button>`).join('')}</div></div>${sel.length<3?`<p class="cr-mas">🔒 Consigue 10 ⭐ en otra asignatura para abrir otro ataque.</p>`:''}
  <p class="cr-h"><b>Espacio</b> = saltito. Mantén Espacio y gira para <b>derrapar</b>: suelta cuando salgan chispas azules, naranjas o moradas para un mini-turbo. En el aire pulsa Espacio para hacer una <b>acrobacia</b>. Las rampas azules te hacen <b>volar</b>: pasa por los anillos dorados. ← → para girar. ↑ dispara cada vez un ataque distinto y 1, 2, 3 eligen uno. M quita el sonido. El vehículo acelera solo. Pisa las franjas amarillas para coger turbo y pasa por las cajas 🎁 para ganar un premio al azar.</p></div>`;
