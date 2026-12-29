@@ -172,7 +172,7 @@ label.cfg{display:block;margin:10px 0}
 .esc{width:100%;box-sizing:border-box;font-size:20px;padding:12px;border:3px solid var(--line);border-radius:12px;margin:12px 0;font-family:inherit}.esc:focus{border-color:var(--main);outline:none}.modelo{line-height:1.5}.autoev{display:flex;gap:8px;flex-wrap:wrap}.autoev button{flex:1;min-width:110px}
 .cancion{margin:10px 0 14px}.cancion iframe{width:100%;height:200px;border:0;border-radius:14px;display:block;margin:6px 0}
 .pj-hecho{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}.pj-hecho span{background:var(--okbg);border-radius:8px;padding:4px 8px;font-weight:700}.pj-hecho .pj-q{background:var(--tint)}
-</style>
+.anlbox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.anl{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}.anl select{font:inherit;font-weight:400;font-size:16px;padding:10px;border-radius:10px;border:2px solid #c9cde6;background:#fff;color:#1f2a5c}</style>
 </head>
 <body><!--menu--><style>
 :root{--nf:calc(46px + env(safe-area-inset-top,0px))}
@@ -999,6 +999,34 @@ const TRAMPA=[
  ['¿Qué forma es **esté**?','estar, presente de subjuntivo (yo / él)',['estar, presente de indicativo','estar, imperativo de tú','estar, futuro'],'esté, estés, esté, estemos, estéis, estén.']
 ];
 const trampaPool=()=>P(TRAMPA);
+
+/* ---- Analiza la forma verbal: persona, número, tiempo y modo (formato del examen) ---- */
+const PN=[['1.ª','singular'],['2.ª','singular'],['3.ª','singular'],['1.ª','plural'],['2.ª','plural'],['3.ª','plural']];
+const TM=[['presente','indicativo'],['pretérito imperfecto','indicativo'],['pretérito perfecto simple','indicativo'],['futuro simple','indicativo'],['condicional simple','indicativo'],
+ ['pretérito perfecto compuesto','indicativo'],['pretérito pluscuamperfecto','indicativo'],['pretérito anterior','indicativo'],['futuro perfecto','indicativo'],['condicional compuesto','indicativo'],
+ ['presente','subjuntivo'],['pretérito imperfecto','subjuntivo'],['futuro simple','subjuntivo'],['pretérito perfecto compuesto','subjuntivo'],['pretérito pluscuamperfecto','subjuntivo'],['futuro perfecto','subjuntivo']];
+const alts=x=>x.split(' / ').map(y=>y.trim());
+const donde=(V,x)=>{const r=[];VB[V].forEach(([t,f],ti)=>f.forEach((y,p)=>{if(alts(y).includes(x))r.push([ti,p]);}));return r;};
+const txtAn=(ti,ps)=>{const num=PN[ps[0]][1];const per=ps.map(p=>PN[p][0]).join(' o ');return `${per} persona del ${num}, ${TM[ti][0]}, modo ${TM[ti][1]}`;};
+const ANA=[];['SER','ESTAR'].forEach(V=>VB[V].forEach(([t,f],ti)=>f.forEach((y,p)=>alts(y).forEach(x=>{
+  const d=donde(V,x);if(new Set(d.map(z=>z[0])).size>1)return;
+  const ps=d.map(z=>z[1]);if(ps[0]!==p)return;
+  if(ANA.some(a=>a.x===x))return;
+  ANA.push({V,x,ti,ps});}))));
+const anaItem=a=>{const ok=txtAn(a.ti,a.ps);const c=[];
+  const otP=[0,1,2,3,4,5].filter(p=>!a.ps.includes(p));
+  c.push(txtAn(a.ti,[otP[RND(0,otP.length-1)]]));
+  const near=TM.map((_,j)=>j).filter(j=>j!==a.ti&&TM[j][1]===TM[a.ti][1]);c.push(txtAn(near[RND(0,near.length-1)],a.ps));
+  const otM=TM.map((_,j)=>j).filter(j=>TM[j][1]!==TM[a.ti][1]&&TM[j][0]===TM[a.ti][0]);if(otM.length)c.push(txtAn(otM[0],a.ps));
+  while(c.length<6){const j=RND(0,15),p=RND(0,5);if(j!==a.ti)c.push(txtAn(j,[p]));}
+  const w=[...new Set(c.filter(x=>x!==ok))].slice(0,3);
+  return{q:`Analiza la forma verbal **${a.x}** (${a.V.toLowerCase()}): persona, número, tiempo y modo.`,a:ok,w,n:`${a.x} → ${ok}. ${VB[a.V][a.ti][0]}: ${VB[a.V][a.ti][1].join(', ')}.`};};
+const RND=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const analizaPool=()=>()=>anaItem(ANA[RND(0,ANA.length-1)]);
+const formaPool=()=>()=>{const a=ANA[RND(0,ANA.length-1)];const p=a.ps[0];const T=VB[a.V];
+  const c=[...T[a.ti][1].filter((_,q)=>!a.ps.includes(q)).flatMap(alts),...T.filter((_,j)=>j!==a.ti).map(h=>alts(h[1][p])[0])];
+  const w=sh([...new Set(c.filter(y=>!alts(T[a.ti][1][p]).includes(y)))]).slice(0,3);
+  return{q:`Escribe la forma de **${a.V}**: ${PN[p][0]} persona del ${PN[p][1]}, ${TM[a.ti][0]}, modo ${TM[a.ti][1]}.`,a:a.x,w,n:`${TM[a.ti][0]} de ${TM[a.ti][1]}: ${T[a.ti][1].join(', ')}.`};};
 const G={
  serInd:conjPool('SER',[0,1,2,3,4]),
  serComp:conjPool('SER',[5,6,7,8,9]),
@@ -1009,7 +1037,9 @@ const G={
  tiempo:tiempoPool(),
  imper:impPool(),
  usos:usosPool(),
- trampa:trampaPool()
+ trampa:trampaPool(),
+ analiza:analizaPool(),
+ formaDe:formaPool()
 };
 
 const NOMBRES=Object.keys(G);
@@ -1028,7 +1058,8 @@ const M=[
  {t:'ESTAR: subjuntivo e imperativo',f:[['🤞','Presente subj.: **esté, estés, esté, estemos, estéis, estén**.'],['🌀','Imperfecto subj.: **estuviera o estuviese**…'],['📜','Futuro subj.: **estuviere, estuvieres…**'],['📣','Imperativo: **está** (tú), **esté** (usted), **estemos**, **estad**, **estén**.']],q:n('estSub',7).concat(n('imper',2))},
  {t:'¿Qué tiempo es?',f:[['🧭','Fíjate en la terminación: **-ba / era** = imperfecto · **-ré / -rá** = futuro · **-ría** = condicional.'],['🤞','**sea / esté** = presente de subjuntivo · **-ra / -se** = imperfecto de subjuntivo · **-re** = futuro de subjuntivo.'],['➕','Con **he, había, hube, habré, habría, haya, hubiera, hubiere** = tiempo compuesto.']],q:n('tiempo',9)},
  {t:'¿SER o ESTAR?',img:'usos',f:[['🧱','**SER**: cómo es algo siempre (alto, simpático), origen, material, profesión, hora, fecha, dónde y cuándo es un evento.'],['🌤️','**ESTAR**: cómo está ahora (cansado, frío, abierta), dónde está algo o alguien, y **estar + gerundio** (estoy estudiando).']],q:n('usos',10)},
- {t:'Trampas del examen',f:[['🪤','**fui, fue, fuera** son a la vez de **ser** y de **ir**.'],['✍️','Tildes de estar: **estás, está, están, esté, estés, estéis, estén**. Sin tilde: **estuve, estuvo** y los monosílabos **fui, fue**.'],['📣','Imperativo **sé** (tú) lleva tilde; **sed** y **estad** para vosotros.']],q:n('trampa',8).concat(n('imper',2))}
+ {t:'Trampas del examen',f:[['🪤','**fui, fue, fuera** son a la vez de **ser** y de **ir**.'],['✍️','Tildes de estar: **estás, está, están, esté, estés, estéis, estén**. Sin tilde: **estuve, estuvo** y los monosílabos **fui, fue**.'],['📣','Imperativo **sé** (tú) lleva tilde; **sed** y **estad** para vosotros.']],q:n('trampa',8).concat(n('imper',2))},
+ {t:'Analiza la forma verbal (como en el examen)',f:[['🧩','Cada forma se analiza en **4 datos**: **persona** (1.ª, 2.ª, 3.ª), **número** (singular o plural), **tiempo** y **modo** (indicativo o subjuntivo).'],['👥','**1.ª** = yo / nosotros · **2.ª** = tú / vosotros · **3.ª** = él, ella, usted / ellos, ellas, ustedes.'],['✍️','Ejemplo: **habríamos sido** → 1.ª persona del plural, condicional compuesto, modo indicativo.'],['⚠️','Algunas formas sirven para **dos personas**: **era**, **sea**, **estuviera** = 1.ª o 3.ª del singular.']],q:[...n('analiza',5),...n('formaDe',4)]},
 ];
 DIB.ser=`<svg viewBox="0 0 330 120" role="img" aria-label="Verbo ser: tiempos clave"><g font-size="13" font-weight="700">
 <rect x="5" y="6" width="320" height="32" rx="9" fill="#e3f0ff"/><text x="14" y="27">Presente: soy · eres · es · somos · sois · son</text>
@@ -1045,6 +1076,7 @@ DIB.usos=`<svg viewBox="0 0 330 150" role="img" aria-label="Ser frente a estar">
 <text x="179" y="52">Cómo está (ahora)</text><text x="179" y="72">Está cansado.</text><text x="179" y="92">Está en Vigo.</text><text x="179" y="112">La sopa está fría.</text><text x="179" y="132">Estoy estudiando.</text></g></svg>`;
 
 window.TRUCOS_M={
+ 'Analiza la forma verbal (como en el examen)':'**PeNuTiMo**: Persona, Número, Tiempo, Modo. Siempre en ese orden, como una matrícula.',
  'SER: presente, imperfecto y perfecto simple':'Presente de SER: «**soy, eres, es** – **somos, sois, son**» (los tres últimos empiezan por **so**).',
  'SER: futuro, condicional y compuestos':'Futuro = **seré** (va a pasar). Condicional = **sería** (si…). Compuestos = **haber + sido**.',
  'SER: subjuntivo e imperativo':'Subjuntivo = deseos: «Ojalá **sea**…». Imperativo = órdenes: «**¡Sé** bueno!».',
@@ -1352,6 +1384,8 @@ function escribirMenu(){
    <button class="mrow" data-m="ser"><span class="s">🧱</span>Conjuga SER</button>
    <button class="mrow" data-m="est"><span class="s">🌤️</span>Conjuga ESTAR</button>
    <button class="mrow" data-m="mix"><span class="s">🔀</span>SER y ESTAR mezclados</button>
+   <button class="mrow" data-m="ana"><span class="s">🧩</span>Analiza la forma: persona, número, tiempo y modo (como el examen)</button>
+   <button class="mrow" data-m="forma"><span class="s">🔁</span>Al revés: te doy el análisis, escribe la forma</button>
    <button class="mrow" data-m="usos"><span class="s">✍️</span>Completa la frase con SER o ESTAR</button>
    <button class="mrow" data-m="def"><span class="s">📖</span>Escribe tiempos completos (tú te corriges)</button></div>`);
   document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>escribir(b.dataset.m));
@@ -1360,8 +1394,10 @@ function escribir(modo){
   clearAll();
   const forms=V=>{const T=VB[V];return T.flatMap(([t,f])=>f.map((x,p)=>({q:`${V} · <b>${PERS[p]}</b> · ${t.toLowerCase()}`,ok:x.split(' / ').map(y=>y.trim()).concat([x]),a:x,exact:true})))
     .concat(IMP[V].map(([p,x])=>({q:`${V} · imperativo · <b>${p}</b>`,ok:[x],a:x,exact:true})));};
+  if(modo==='ana')return anaEsc();
   let items;
-  if(modo==='ser')items=sh(forms('SER')).slice(0,10);
+  if(modo==='forma')items=sh(ANA).slice(0,10).map(a=>{const p=a.ps[0],cell=VB[a.V][a.ti][1][p];return{q:`${a.V} · <b>${PN[p][0]} persona del ${PN[p][1]}</b> · ${TM[a.ti][0]} · modo ${TM[a.ti][1]}`,ok:alts(cell).concat([cell]),a:cell,exact:true};});
+  else if(modo==='ser')items=sh(forms('SER')).slice(0,10);
   else if(modo==='est')items=sh(forms('ESTAR')).slice(0,10);
   else if(modo==='mix')items=sh(forms('SER').concat(forms('ESTAR'))).slice(0,12);
   else if(modo==='usos')items=sh(USOS).slice(0,10).map(([f,a,w,n])=>({q:`Escribe la forma de SER o ESTAR: <b>${f}</b>`,ok:[a],a:a+' — '+n,exact:true}));
@@ -1395,6 +1431,39 @@ function escribir(modo){
     };
     document.getElementById('ok').onclick=check;
     if(!it.self)inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check();}};
+  };
+  paso();
+}
+
+/* Analiza la forma verbal con desplegables: persona, número, tiempo, modo */
+function anaEsc(){
+  clearAll();
+  const items=sh(ANA).slice(0,10);let i=0,bien=0;const malos=[];
+  const TN=[...new Set(TM.map(t=>t[0]))];
+  const sel=(id,ops)=>`<label class="anl"><span>${id}</span><select id="s-${id}"><option value="">—</option>${ops.map(o=>`<option>${o}</option>`).join('')}</select></label>`;
+  const fin=()=>{const tot=items.length;if(bien)gAward(Math.max(1,Math.round(bien/2)),30);
+    shell(`<div class="page"><h2>${bien===tot?'🏆 ¡Todo bien!':bien>=tot/2?'👍 Bien':'💪 A repasar'}</h2><p class="small">Bien: <b>${bien} de ${tot}</b></p>
+     ${malos.length?`<h3>Repasa</h3><table>${malos.map(a=>`<tr><td><b>${a.x}</b></td><td>${txtAn(a.ti,a.ps)}</td></tr>`).join('')}</table>`:''}
+     <button class="go" id="re">Otra ronda</button><button class="alt" id="mn">Otros ejercicios</button></div>`);
+    document.getElementById('re').onclick=anaEsc;document.getElementById('mn').onclick=escribirMenu;};
+  const paso=()=>{
+    if(i>=items.length)return fin();
+    const a=items[i];
+    shell(`<p class="small">${i+1} de ${items.length} · 🧠 PeNuTiMo: Persona, Número, Tiempo, Modo</p><div class="q">Analiza: <b>${a.x}</b> <span class="small">(${a.V.toLowerCase()})</span></div>
+      <div class="anlbox">${sel('Persona',['1.ª','2.ª','3.ª'])}${sel('Número',['singular','plural'])}${sel('Tiempo',TN)}${sel('Modo',['indicativo','subjuntivo'])}</div>
+      <button class="go" id="ok">Comprobar</button><div id="fb"></div>`,{pct:Math.round(i/items.length*100)});
+    document.getElementById('s-Persona').focus();
+    document.getElementById('ok').onclick=()=>{
+      const v=k=>document.getElementById('s-'+k).value;
+      if(!v('Persona')||!v('Número')||!v('Tiempo')||!v('Modo'))return;
+      const okP=a.ps.some(p=>PN[p][0]===v('Persona')),okN=PN[a.ps[0]][1]===v('Número'),okT=TM[a.ti][0]===v('Tiempo'),okM=TM[a.ti][1]===v('Modo');
+      const todo=okP&&okN&&okT&&okM;
+      document.querySelectorAll('.anlbox select').forEach(x=>x.disabled=true);document.getElementById('ok').remove();
+      const mal=[!okP&&'persona',!okN&&'número',!okT&&'tiempo',!okM&&'modo'].filter(Boolean);
+      if(todo){bien++;gNota(true);ding(true);}else{malos.push(a);gNota(false);ding(false);}
+      document.getElementById('fb').innerHTML=`<div class="fb ${todo?'ok':'no'}" role="status"><strong>${todo?pick(RIGHT):'Fallo en: '+mal.join(', ')+'.'}</strong> <b>${a.x}</b> = ${txtAn(a.ti,a.ps)}.<br><span class="small">${VB[a.V][a.ti][0]}: ${VB[a.V][a.ti][1].join(', ')}</span></div><button class="go" id="nx">Siguiente</button>`;
+      document.getElementById('nx').onclick=()=>{i++;paso();};document.getElementById('nx').focus();
+    };
   };
   paso();
 }
