@@ -171,6 +171,7 @@ label.cfg{display:block;margin:10px 0}
 @keyframes hsp{50%{r:16px;fill:#ff8c1a}}
 .lb{font-size:12.5px;font-weight:800;fill:#14213d;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
 .xq{font-size:22px}
+.carta{background:#fff;border:3px solid var(--line);border-radius:18px;min-height:220px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;cursor:pointer;margin:10px 0}.carta.v{border-color:var(--main)}.cw{font-size:30px;font-weight:800}.cd{font-size:19px;line-height:1.45}.ctr{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--tint);font-size:16px}.cbt{display:flex;gap:10px}.cbt button{flex:1}
 .une{display:grid;grid-template-columns:minmax(110px,.6fr) 1.4fr;gap:10px}.une>div{display:flex;flex-direction:column;gap:8px}
 .uw,.ud{background:#fff;border:3px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;font-size:18px;line-height:1.25;min-height:52px}
 .uw{font-weight:800}.uw.sel{border-color:var(--main);background:var(--tint)}.uw.ok,.ud.ok{background:var(--okbg);border-color:var(--ok);opacity:.75}.ud.no{background:var(--nobg);border-color:var(--no)}
@@ -1109,6 +1110,20 @@ const ud1Pools={
    [`«**${w}**» é…`,n,['monosílaba','bisílaba','trisílaba','polisílaba'].filter(x=>x!==n),`${d}: ${n}.`]].concat(t==='—'?[]:[[`«**${w}**» (${d}) é…`,t,['aguda','grave','esdrúxula'].filter(x=>x!==t),`Tónica: ${d}.`]]))),
  ditong:P(DTH.map(([w,t])=>[`«**${w}**» ten…`,t,['ditongo','hiato','tritongo'].filter(x=>x!==t),t==='ditongo'?'Dúas vogais na mesma sílaba.':t==='hiato'?'Dúas vogais en sílabas distintas.':'Tres vogais na mesma sílaba.']))
 };
+
+/* ---- Trucos de memoria ---- */
+const TRUCO={
+ 'nugallán':'PREGUICEIRO ven de «preguiza»: o sofá é o seu hábitat.','xeneroso':'Igual ca «generoso»: comparte todo.','extravertido':'EXTRA + verter = bota cara FÓRA: fala con todo o mundo.','ocorrente':'«Ocórrenselle» cousas graciosas todo o tempo.','espelido':'Ollos ben abertos: esperto e vivo.','agarimoso':'AGARIMO = cariño. Agarimoso = cariñoso.','afouto':'AFOUTO vai a FONDO sen medo.','miñaxoia':'«Miña xoia»… pobriño, todo lle dá medo.','lareta':'Fala tanto que conta ata o que debería calar.','arroutado':'Fai as cousas sen pensar, «a lo loco».','bulebule':'O nome xa se move: BULE-BULE non para quieto.','virachaquetas':'VIRA a CHAQUETA: cambia de lado cando lle convén.','fachendoso':'FACHENDA = presumir. Fachendoso = chulito.','independente':'Igual ca en castelán: vaise arranxando só.','ledo':'LEDICIA = alegría. Ledo = contento.','roñón':'Sona a «gruñón»: sempre protestando.','guiado':'CUMPRIDOR: cumpre o que se lle manda.','mecoso':'Mimoso, consentido: quere mimos.','teimudo':'TEIMA = manía. TESTÁN = cabeza (testa) dura.','leriante':'LERIA = parrafeo: fala moito de nada.','sabichón':'Cre que SABE de todo.','enxeñoso':'ENXEÑO = ingenio: fai as cousas con habilidade.','argalleiro':'ARGALLADA = enredo: inventa e mete en líos.','cativador':'FEITICEIRO = fai un feitizo: engancha a todos.','barulleiro':'BARULLO = ruído. Barulleiro = ruidoso.','chafalleiro':'Fai CHAPUZAS (trapalladas).','entremetido':'Métese ENTRE os asuntos dos demais.','namoradeiro':'NAMORARSE = enamorarse… cada semana.','asisado':'Ten SISO: é sensato e responsable.','retranqueiro':'RETRANCA = ironía galega: di unha cousa e quere dicir outra.','medorento':'Leva MEDO dentro: medorento.','acougado':'ACOUGAR = calmarse. Acougado = tranquilo.','envexoso':'ENVEXA = envidia.','riseiro':'RI todo o tempo: riseiro.','larpeiro':'LARPEIRADAS = lambetadas: sempre con algo doce na boca.','esquecedizo':'ESQUECER = olvidar: esquécese de todo.','antolladizo':'ANTOLLO = antojo: quere todo o que ve.','anoxadizo':'ANOXARSE = enfadarse: anóxase por todo.','mexeriqueiro':'Choromicas: queixase ata sen motivo.','comenenciudo':'Só fai o que lle CONVÉN.','repelente':'Repele: de tan resabido, cansa.',
+ 'coello':'Coello = conejo: orellas XXL.','cazapo':'Coma «gazapo» pero con C: bebé de coello.','boi':'Boi = buey.','becerro':'Coma en castelán: a cría da VACA.','año':'OLLO: AÑO non é da vaca. AÑO = cordeiro, fillo da OVELLA.','poldro':'Soa a «potro»: cabalo novo.','cabrito':'«O fillo da cabra, cabrito é».','carneiro':'Carneiro = macho da ovella, cornos en espiral 🌀.','castrón':'CABRA → CASTRÓN: o macho grande da cabra.','bácoro':'Porquiño bebé que aínda mama.','bear':'BEEEE → BEar: ovellas e cabras.','cacarexar':'Coma «cacarear»: a galiña cacarexa.','bruar':'BRUUUU: son grave do boi e da vaca.','zoar':'ZZZZ: o mosquito zoa.','chiar':'CHÍO-CHÍO: os paxaros chían.',
+ 'ser un raposo':'O raposo (zorro) é o máis listo do monte.','chegar coma un pito':'Imaxina un pito (pollito) despois da choiva: empapado.','ser bo peixe':'Escorrégase coma un peixe: é pillo.','deitarse coas galiñas':'As galiñas déitanse ao pór o sol: moi cedo.','achegar a brasa á súa sardiña':'Achega o lume á SÚA sardiña, non á dos demais.',
+ 'fronte':'Fronte = frente. E é feminina: A fronte.','tempas':'Tempas = sienes (onde late o «tempo»).','meniña':'A meniña do ollo é pequeniña: a pupila.','venta':'A VENTÁ do nariz: por aí entra o aire.','meixela':'Meixela = mejilla.','beizos':'Cos beizos dás un bico.','queixo':'O queixo (barbilla) e o queixo (queso) escríbense igual.','pescozo':'Pescozo = cuello.','caluga':'Caluga = nuca, detrás do pescozo.','ombreiro':'Ombreiro = hombro.','lombo':'Lombo = espalda (coma o lombo do porco).','cadril':'Cadril = cadera.','van':'O VAN = a cintura.','embigo':'Embigo = ombligo.','virilla':'Virilla = ingle.','cóbado':'Cóbado = codo.','pulso':'Pulso = muñeca: aí tómase o pulso.','cotelos':'Cos COTELOS petas na porta: nudillos.','coxa':'Coxa = muslo (de aí «coxear»).','xeonllo':'Xeonllo = rodilla. Axeonllarse = arrodillarse.','sofraxe':'Sofraxe = parte de atrás do xeonllo (corva).','papo da perna':'O PAPO da perna = pantorrilla, abultada coma un papo.','nocello':'Nocello = tobillo.','empeña':'Empeña = empeine.','pestanexar':'Mover as PESTANAS = parpadear.','bocexar':'Bocexar = bostezar (abres moito a boca).','axeonllarse':'Poñerse de XEONLLOS.','beliscar':'Beliscar = pellizcar.','patexar':'Dar golpes cos PÉS (patas).'
+};
+const TRUCO_FEM='Rima: «A árbore, a ponte, a cor e a dor: a calor é peor».';
+const TRUCO_MASC='Rima: «O leite, o mel, o sal e o sangue; o mar e o Nadal».';
+const trKey=w=>w.replace(/^(o|a|os|as) /,'').split(/ \/ | \(/)[0].trim();
+const TR=w=>TRUCO[trKey(w)]||TRUCO[w]||'';
+const TRK=Object.keys(TRUCO).sort((a,b)=>b.length-a.length);
+const conTruco=(g,extra)=>()=>{const x=g();if((x.n||'').includes('🧠'))return x;let t=extra;if(!t){const m=x.q.match(/\*\*(.+?)\*\*/);t=TR((m?m[1]:x.a).toLowerCase());}if(t)x.n=(x.n?x.n+' ':'')+'🧠 '+t;return x;};
 const G={
  xeneros:P([
   ['Cales son os **tres xéneros literarios**?','Narrativo, lírico e dramático',['Narrativo, poético e cómico','Conto, novela e lenda','Oral, escrito e teatral'],'Narrativo, lírico e dramático (ou teatral).'],
@@ -1364,6 +1379,7 @@ const G={
  ]),
  vocab:vocPool()
 };
+['vocab','anim','expr','corpoCab','corpoTro','corpoPer','corpoAcc'].forEach(k=>{G[k]=conTruco(G[k]);});G.listaF=conTruco(G.listaF,TRUCO_FEM);G.listaM=conTruco(G.listaM,TRUCO_MASC);
 const NOMBRES=Object.keys(G);
 const Q=NOMBRES.map((k,i)=>({id:i+1,gen:G[k],q:k,a:'',w:[],n:''}));
 const byId=Object.fromEntries(Q.map(x=>[String(x.id),x]));
@@ -1371,30 +1387,33 @@ const OFFICIAL=Q;
 const I=k=>NOMBRES.indexOf(k)+1;
 const DIB={};
 const M=[
- {t:'A acentuación',img:'acento',f:[['🎯','**Agudas**: til se rematan en vogal, -n ou -s (mazá, alguén, tabús).'],['🚫','Pero non en ditongo decrecente: bacallau, chapeu, ademais.'],['📱','**Graves**: til en consoante (non -n, -s) ou grupo: móbil, tórax, cómics, bíceps.'],['⚡','**Esdrúxulas**: sempre.']],q:[I('acent'),I('acent'),I('acent'),I('acent'),I('acent')]},
- {t:'Ditongos e hiatos',f:[['🔊','Ditongos e tritongos: **regras xerais** (camión, acuífero, miau).'],['🌊','i/u tónicas xunto a vogal: **til** (río, súa).'],['🧡','iu/ui: til se a forza vai na **segunda** (miúdo, ruín, muíño).'],['🔵','Se vai na primeira, non (azuis, abriu).']],q:[I('vogais'),I('vogais'),I('vogais'),I('vogais')]},
- {t:'O acento diacrítico',f:[['✍️','Distingue palabras que se escriben igual.'],['🅰️','**á** (a+a) / a · **ó** (a+o) / o · **cá** (ca+a) / ca · **có** (ca+o) / co (con+o).'],['🗣️','**é** (ser) / e · **dá** (dar) / da (de+a) · **dó** (pena) / do (de+o) · **fóra** (adv.) / fora (ser, ir).'],['➕','**máis** (cantidade) / mais (pero) · **má** (ruín) / ma (me+a) · **nó** (lazo) / no (en+o).'],['🙋','**nós** / nos · **vós** / vos · **só** / so · **sé** / se · **té** / te · **pór** (poñer) / por.'],['🦶','**pé** (corpo) / pe (letra) · **óso** / oso · **bóla** (esfera) / bola (pan).'],['🚶','**vén, vés** (vir) / ven, ves (ver) · **cómpre** (é necesario) / compre · **présa** (apuro) / presa.']],q:[I('diacr'),I('diacr'),I('diacr'),I('diacr'),I('diacr'),I('diacr'),I('diacr'),I('diacr')]},
+ {t:'A acentuación',img:'acento',f:[['🎯','**Agudas**: til se rematan en vogal, -n ou -s (mazá, alguén, tabús).'],['🚫','Pero non en ditongo decrecente: bacallau, chapeu, ademais.'],['📱','**Graves**: til en consoante (non -n, -s) ou grupo: móbil, tórax, cómics, bíceps.'],['⚡','**Esdrúxulas**: sempre.'],['🧠','Truco: AI, AU, EI, EU, OI, OU ao final = **sen til** (bacallau, chapeu).']],q:[I('acent'),I('acent'),I('acent'),I('acent'),I('acent')]},
+ {t:'Ditongos e hiatos',f:[['🔊','Ditongos e tritongos: **regras xerais** (camión, acuífero, miau).'],['🌊','i/u tónicas xunto a vogal: **til** (río, súa).'],['🧡','iu/ui: til se a forza vai na **segunda** (miúdo, ruín, muíño).'],['🔵','Se vai na primeira, non (azuis, abriu).'],['🧠','Truco: i, u con forza ao lado doutra vogal = hiato con til (río, súa).']],q:[I('vogais'),I('vogais'),I('vogais'),I('vogais')]},
+ {t:'O acento diacrítico',f:[['✍️','Distingue palabras que se escriben igual.'],['🅰️','**á** (a+a) / a · **ó** (a+o) / o · **cá** (ca+a) / ca · **có** (ca+o) / co (con+o).'],['🗣️','**é** (ser) / e · **dá** (dar) / da (de+a) · **dó** (pena) / do (de+o) · **fóra** (adv.) / fora (ser, ir).'],['➕','**máis** (cantidade) / mais (pero) · **má** (ruín) / ma (me+a) · **nó** (lazo) / no (en+o).'],['🙋','**nós** / nos · **vós** / vos · **só** / so · **sé** / se · **té** / te · **pór** (poñer) / por.'],['🦶','**pé** (corpo) / pe (letra) · **óso** / oso · **bóla** (esfera) / bola (pan).'],['🚶','**vén, vés** (vir) / ven, ves (ver) · **cómpre** (é necesario) / compre · **présa** (apuro) / presa.'],['🧠','Truco: con til a palabra «con peso» (verbo, nome); sen til a palabriña de unión (artigo, preposición).']],q:[I('diacr'),I('diacr'),I('diacr'),I('diacr'),I('diacr'),I('diacr'),I('diacr'),I('diacr')]},
  {t:'Diacrítico 2: a ficha enteira',f:[['📄','Repasa toda a ficha: **sé** (sede; imperativo de ser) / se · **só** / so (preposición) · **té** / te.'],['🚶','**vén, vés** (de vir) / **ven, ves** (de ver) · **vós** / vos · **pór** (poñer) / por.'],['🦴','**óso** (do corpo) / oso (animal) · **pé** / pe (letra) · **présa** (apuro) / presa.']],q:Array(8).fill(I('diacr'))},
- {t:'Como se fai o plural',img:'plural',f:[['➕','Vogal ou consoante (non x, r, z, s, l): **-s**. café**s**, xamón**s**.'],['🎯','-r, -z, -s (mono. e agudas), -l (mono. e graves): **-es**. colar**es**, xuíc**es**, mes**es**, gol**es**, móbil**es**.'],['🚦','-l en aguda: **-is**. sina**is**, xabar**ís**.'],['🟰','-x e -s en graves e esdrúxulas: **non varían**. os tórax, os lapis, os luns.']],q:[I('plural'),I('plural'),I('plural'),I('plural'),I('plural')]},
+ {t:'Como se fai o plural',img:'plural',f:[['➕','Vogal ou consoante (non x, r, z, s, l): **-s**. café**s**, xamón**s**.'],['🎯','-r, -z, -s (mono. e agudas), -l (mono. e graves): **-es**. colar**es**, xuíc**es**, mes**es**, gol**es**, móbil**es**.'],['🚦','-l en aguda: **-is**. sina**is**, xabar**ís**.'],['🟰','-x e -s en graves e esdrúxulas: **non varían**. os tórax, os lapis, os luns.'],['🧠','Truco do -l: aguda → **-is** (sinal → sinais); grave ou curtiña → **-es** (móbil → móbiles, gol → goles).']],q:[I('plural'),I('plural'),I('plural'),I('plural'),I('plural')]},
  {t:'Plural das palabras compostas',f:[['🔗','Xuntas: plural ao final. portavoz → portavoc**es**.'],['🌻','Se a 2ª é monosílaba: **-es**. xirasol**es**, parasol**es**.'],['🐗','Substantivo + adxectivo: **as dúas**. porc**os** brav**os**.'],['🚛','Substantivo + substantivo: **só a 1ª**. camión**s** cisterna.']],q:[I('compostos'),I('compostos'),I('compostos'),I('compostos')]},
- {t:'Femininas en galego',f:[['🌳','Son **femininas**: a acne, a análise, a árbore, a augardente, a calor, a canle, a cor (ou color), a dor (ou dolor), a eclipse, a estrea, a fraude, a fronte, a lavalouza.'],['🌉','Tamén: a marxe, a orde, a desorde, a orixe, a paréntese, a ponte, a sebe, a síndrome, a suor, a testemuña, a vertixe, a viruxe.']],q:[I('listaF'),I('listaF'),I('listaF'),I('listaF'),I('listaF'),I('listaF'),I('listaF'),I('listaF')]},
- {t:'Masculinas en galego',f:[['🥛','Son **masculinas**: o berce, o cárcere, o costume, o couce, o cume, o cuspe, o diadema, o fel, o labor, o legume, o leite, o lume.'],['🧂','Tamén: o mar, o masacre, o mel, o Nadal, o nariz, o parasol, o sal, o sangue, o sinal, o talle, o xiz.']],q:[I('listaM'),I('listaM'),I('listaM'),I('listaM'),I('listaM'),I('listaM'),I('listaM'),I('listaM')]},
+ {t:'Femininas en galego',f:[['🌳','Son **femininas**: a acne, a análise, a árbore, a augardente, a calor, a canle, a cor (ou color), a dor (ou dolor), a eclipse, a estrea, a fraude, a fronte, a lavalouza.'],['🌉','Tamén: a marxe, a orde, a desorde, a orixe, a paréntese, a ponte, a sebe, a síndrome, a suor, a testemuña, a vertixe, a viruxe.'],['🧠','Rima: «A árbore, a ponte, a cor e a dor: a calor é peor».']],q:[I('listaF'),I('listaF'),I('listaF'),I('listaF'),I('listaF'),I('listaF'),I('listaF'),I('listaF')]},
+ {t:'Masculinas en galego',f:[['🥛','Son **masculinas**: o berce, o cárcere, o costume, o couce, o cume, o cuspe, o diadema, o fel, o labor, o legume, o leite, o lume.'],['🧂','Tamén: o mar, o masacre, o mel, o Nadal, o nariz, o parasol, o sal, o sangue, o sinal, o talle, o xiz.'],['🧠','Rima: «O leite, o mel, o sal e o sangue; o mar e o Nadal».']],q:[I('listaM'),I('listaM'),I('listaM'),I('listaM'),I('listaM'),I('listaM'),I('listaM'),I('listaM')]},
  {t:'Ollo: distintas do castelán',f:[['🌳','Femininas: **a** árbore, **a** calor, **a** cor, **a** dor, **a** ponte, **a** orixe, **a** suor, **a** marxe, **a** análise.'],['🥛','Masculinas: **o** leite, **o** sal, **o** mel, **o** sangue, **o** nariz, **o** cume, **o** mar, **o** sinal, **o** costume.']],q:[I('lista'),I('lista'),I('lista'),I('lista'),I('lista'),I('lista')]},
  {t:'Árbores froiteiras',f:[['🍎','Femininas: a abeleira (abelá), a ameixeira (ameixa), a cerdeira ou cereixeira (cereixa), a laranxeira (laranxa).'],['🍐','a maceira (mazá), a nogueira ou noceira (noz), a oliveira (oliva), a pereira (pera).'],['🍋','Pero **masculinas**: o marmeleiro (marmelo), o limoeiro (limón), o castiñeiro (castaña), o pexegueiro (pexego).']],q:[I('arbores'),I('arbores'),I('arbores'),I('arbores'),I('arbores'),I('arbores')]},
  {t:'Árbores 2: a ficha enteira',f:[['🌳','Masculinas tamén: **o** albaricoqueiro, **o** melocotoeiro, **o** plataneiro, **o** carballo.'],['🍑','Femininas: **a** figueira (o figo), **a** amendoeira (a amendoa), **a** nespereira (a néspera), **a** videira (a uva).'],['🌰','O carballo dá **a landra**. O castiñeiro (ou castiro) dá **a castaña**.']],q:[...Array(4).fill(I('arbores')),...Array(4).fill(I('froitos'))]},
  {t:'Vocabulario: maneiras de ser (1)',f:[['😴','**nugallán**: non lle gusta traballar · **xeneroso**: dá o que ten.'],['🦁','**afouto**: valente · **miñaxoia**: con pouco valor.'],['🗣️','**lareta**: conta o que debería calar · **teimudo**: non cambia de idea.']],q:Array(10).fill(I('vocab'))},
  {t:'Vocabulario: maneiras de ser (2)',f:[['🍰','**larpeiro**: come moitas larpeiradas · **riseiro**: ri con facilidade.'],['😠','**anoxadizo**: moléstase facilmente · **rosmón**: protestón.'],['🙃','**virachaquetas**: cambia de ideas segundo lle convén · **comenenciudo**: só polo seu interese.']],q:Array(10).fill(I('vocab'))},
  {t:'Vocabulario: maneiras de ser (3)',f:[['🤓','**sabichón**: cre que sabe de todo · **repelente**: resabido e molesto.'],['🦔','**retranqueiro**: fala con dobre sentido · **asisado**: responsable, con siso.'],['🙈','**medorento**: ten medo a cotío · **acougado**: tranquilo, sereno.']],q:Array(10).fill(I('vocab'))},
- {t:'Unidade 1: animais e as súas voces',f:[['🐇','**cazapo**: cría do coello · **becerro/xato**: cría da vaca · **año**: cría da ovella.'],['🐴','**poldro**: cría do cabalo · **cabrito**: cría da cabra · **bácoro**: cría do porco.'],['🐑','**carneiro**: macho da ovella · **castrón**: macho da cabra · **boi**: touro castrado.']],q:Array(10).fill(I('anim'))},
+ {t:'Vocabulario a tope 1: as formas de ser',f:[['🧠','Repaso só de vocabulario: le o truco despois de cada resposta.'],['⚡','Se dubidas, elixe a que máis se parece á palabra (agarimo → agarimoso).']],q:Array(12).fill(I('vocab'))},
+ {t:'Vocabulario a tope 2: animais e corpo',f:[['🐑','**año** = fillo da ovella · **bear** = voz da ovella.'],['🦵','**nocello** = tobillo · **cóbado** = codo · **caluga** = nuca.']],q:[...Array(5).fill(I('anim')),...Array(2).fill(I('corpoCab')),...Array(2).fill(I('corpoTro')),...Array(2).fill(I('corpoPer'))]},
+ {t:'Vocabulario a tope 3: todo mesturado',f:[['🔀','Mestura dos tres temas: formas de ser, animais, expresións e corpo.'],['🎯','Obxectivo: acertar á primeira.']],q:[...Array(4).fill(I('vocab')),...Array(3).fill(I('anim')),...Array(2).fill(I('expr')),...Array(3).fill(I('corpoAcc'))]},
+ {t:'Unidade 1: animais e as súas voces',f:[['🐇','**cazapo**: cría do coello · **becerro/xato**: cría da vaca · **año**: cría da ovella.'],['🐴','**poldro**: cría do cabalo · **cabrito**: cría da cabra · **bácoro**: cría do porco.'],['🐑','**carneiro**: macho da ovella · **castrón**: macho da cabra · **boi**: touro castrado.'],['🧠','Ollo: **año** é o fillo da OVELLA, non da vaca.']],q:Array(10).fill(I('anim'))},
  {t:'Unidade 1: voces e expresións',f:[['🗣️','**bear**: ovella e cabra · **cacarexar**: galiña · **bruar**: boi e vaca · **zoar**: insectos · **chiar**: paxaros.'],['🦊','**ser un raposo**: ser astuto · **ser bo peixe**: ser pillo.'],['🐥','**chegar coma un pito**: empapado · **deitarse coas galiñas**: moi cedo · **achegar a brasa á súa sardiña**: buscar o propio beneficio.']],q:[...Array(5).fill(I('anim')),...Array(5).fill(I('expr'))]},
- {t:'Unidade 1: lexemas e morfemas',f:[['🧩','**Lexema**: a parte co significado (amig-as).'],['🏷️','**Flexivos**: xénero e número (amig-**a**-**s**).'],['➕','**Derivativos**: prefixos (**des**-, **anti**-, **pre**-) e sufixos (-**ista**, -**án**, -**able**).']],q:Array(8).fill(I('morf'))},
- {t:'Unidade 1: simples, derivadas e compostas',f:[['1️⃣','**Simples**: un lexema só (soles, útil, luces).'],['➕','**Derivadas**: lexema + prefixo ou sufixo (pianista, areal, froitería, follaxe).'],['🔗','**Compostas**: dous lexemas (beiramar, camposanto, vacaloura, augamar).']],q:Array(10).fill(I('sdc'))},
+ {t:'Unidade 1: lexemas e morfemas',f:[['🧩','**Lexema**: a parte co significado (amig-as).'],['🏷️','**Flexivos**: xénero e número (amig-**a**-**s**).'],['➕','**Derivativos**: prefixos (**des**-, **anti**-, **pre**-) e sufixos (-**ista**, -**án**, -**able**).'],['🧠','Truco: o lexema é a parte que non cambia na familia: **amig**o, **amig**a, **amig**able.']],q:Array(8).fill(I('morf'))},
+ {t:'Unidade 1: simples, derivadas e compostas',f:[['1️⃣','**Simples**: un lexema só (soles, útil, luces).'],['➕','**Derivadas**: lexema + prefixo ou sufixo (pianista, areal, froitería, follaxe).'],['🔗','**Compostas**: dous lexemas (beiramar, camposanto, vacaloura, augamar).'],['🧠','Truco: 1 peza = simple · peza + accesorio = derivada · 2 pezas = composta (beira + mar).']],q:Array(10).fill(I('sdc'))},
  {t:'Unidade 1: letras e dígrafos',f:[['🔤','As letras son **masculinas**: **o** a, **o** hache, **o** gue (g), **o** xe (x).'],['👯','Dígrafos: **o** che (ch), **o** que (qu), **o** gue (gu), **o** elle (ll), **o** ene hache (nh), **o** erre dobre (rr).']],q:Array(8).fill(I('letras'))},
  {t:'Unidade 1: sílabas e tónica',f:[['✂️','Pola cantidade: **monosílaba** (pau), **bisílaba** (ei-ra), **trisílaba** (ru-í-do), **polisílaba** (eu-fó-ri-co).'],['🎯','Pola tónica: **aguda** (a-zuis), **grave** (rép-til), **esdrúxula** (fe-í-si-mo).']],q:Array(10).fill(I('sila'))},
- {t:'Unidade 1: ditongos, hiatos e tritongos',f:[['🤝','**Ditongo**: dúas vogais na mesma sílaba (cou-sa, pau, nou-tra).'],['💔','**Hiato**: dúas vogais en sílabas distintas (re-al, po-dí-an, sú-a).'],['🎵','**Tritongo**: tres vogais nunha sílaba (fi-eis, miau).']],q:Array(8).fill(I('ditong'))},
+ {t:'Unidade 1: ditongos, hiatos e tritongos',f:[['🤝','**Ditongo**: dúas vogais na mesma sílaba (cou-sa, pau, nou-tra).'],['💔','**Hiato**: dúas vogais en sílabas distintas (re-al, po-dí-an, sú-a).'],['🎵','**Tritongo**: tres vogais nunha sílaba (fi-eis, miau).'],['🧠','Truco: a, e, o xuntas = hiato (re-al). i, u sen til + outra = ditongo (cou-sa). i, u con til = hiato (rí-o).']],q:Array(8).fill(I('ditong'))},
  {t:'Os xéneros literarios',f:[['📚','Hai **tres xéneros**: narrativo, lírico e dramático (teatral).'],['📖','**Narrativo**: cóntanse feitos que lles pasan a uns personaxes nun lugar e nun tempo.'],['🗞️','Exemplos: lenda, novela, conto, noticia, carta, anécdota, chiste.'],['🗣️','Poden ser **orais ou escritos**, e **literarios ou non literarios**.']],q:[I('xeneros'),I('xeneros'),I('xeneros'),I('xeneros')]},
  {t:'As partes dunha narración',img:'estrutura',f:[['1️⃣','**Introdución**: preséntanse os personaxes e a situación inicial.'],['2️⃣','**Nó**: aparece un conflito. É a parte **máis longa**.'],['3️⃣','**Desenlace**: resólvese o conflito. Situación final.']],q:[I('estrutura'),I('estrutura'),I('estrutura'),I('estrutura')]},
- {t:'Quen conta e que pasa',f:[['🎙️','**Narrador**: quen conta a historia.'],['🙋','**Interno**: primeira persoa («eu»). É o protagonista.'],['👀','**Externo**: terceira persoa («ela»). Non participa.'],['📜','**Historia**: os feitos que lles pasan aos personaxes.']],q:[I('narrador'),I('narrador'),I('narrador'),I('narrador')]},
+ {t:'Quen conta e que pasa',f:[['🎙️','**Narrador**: quen conta a historia.'],['🙋','**Interno**: primeira persoa («eu»). É o protagonista.'],['👀','**Externo**: terceira persoa («ela»). Non participa.'],['📜','**Historia**: os feitos que lles pasan aos personaxes.'],['🧠','Truco: interno = EU (está dentro). Externo = EL/ELA (mira desde fóra).']],q:[I('narrador'),I('narrador'),I('narrador'),I('narrador')]},
  {t:'Os personaxes',f:[['⭐','**Principais**: están en toda a historia.'],['🦸','**Protagonista**: o personaxe clave.'],['🦹','**Antagonista**: oponse ao protagonista.'],['👥','**Secundarios**: saen pouco e importan pouco.']],q:[I('personaxes'),I('personaxes'),I('personaxes'),I('personaxes')]},
  {t:'Como falan, onde e cando',f:[['💬','**Estilo directo**: as palabras exactas, con guión. «—Hai alguén aí?»'],['📝','**Estilo indirecto**: despois de «dixo», «berrou»… «Berrou se había alguén.»'],['🏰','**Espazo**: realista ou fantástico; interior ou exterior.'],['⏳','**Tempo externo**: cando pasa. **Tempo interno**: canto dura.']],q:[I('estilo'),I('estilo'),I('estilo'),I('estilo'),I('estilo')]},
  {t:'Clases de substantivos',f:[['🏷️','**Comúns** (profesora) e **propios** (Raquel, Galicia).'],['🐦','**Concretos**: pódense ver, oír, tocar… (paxaro).'],['💭','**Abstractos**: non (tristeza, inxustiza).'],['💧','**Contables** (nariz) e **non contables** (auga, sal).'],['👫','**Individuais** (mozo) e **colectivos** (mocidade).']],q:[I('clasif'),I('clasif'),I('clasif'),I('clasif'),I('clasif')]},
@@ -1406,10 +1425,10 @@ const M=[
  {t:'O corpo 3: as pernas',img:'corpo',f:[['🦵','**Coxa**: Parte da perna que vai dende a cadeira ata o xeonllo; nela está o fémur. ~(muslo)~'],['🦵','**Xeonllo**: Parte de fóra da articulación do fémur coa tibia. ~(rodilla)~'],['🦵','**Sofraxe**: Parte de atrás do xeonllo. ~(corva)~'],['🦵','**Papo da perna**: Zona avultada de atrás da perna, entre a sofraxe e o talón. ~(pantorrilla)~'],['🦵','**Nocello**: Os ósos que sobresaen onde a perna se une co pé. ~(tobillo)~'],['🦵','**Empeña**: Parte de arriba do pé. ~(empeine)~'],['🧍','Despois practica no **Xogo do corpo** (botón da portada).']],q:[I('corpoPer'),I('corpoPer'),I('corpoPer'),I('corpoPer'),I('corpoPer'),I('corpoPer'),I('corpoPer'),I('corpoPer')]},
  {t:'O corpo 4: accións',f:[['🤸','**Pestanexar**: Mover as pálpebras abrindo e pechando os ollos. ~(parpadear)~'],['🤸','**Bocexar**: Abrir a boca sen querer por sono, aburrimento ou fame. ~(bostezar)~'],['🤸','**Axeonllarse**: Poñerse de xeonllos. ~(arrodillarse)~'],['🤸','**Beliscar**: Apertar entre dous dedos (polgar e índice) un pouco de pel e carne. ~(pellizcar)~'],['🤸','**Patexar**: Golpear algo cos pés. ~(patalear)~']],q:[I('corpoAcc'),I('corpoAcc'),I('corpoAcc'),I('corpoAcc'),I('corpoAcc'),I('corpoAcc')]},
  {t:'O adxectivo',f:[['🎨','**Adxectivo**: palabra que acompaña ao substantivo e di unha cualidade súa.'],['🤝','Concorda en **xénero e número**: cadeira alta, cadeiras altas.']],q:Array(7).fill(I('adx'))},
- {t:'Explicativos e especificativos',img:'clas',f:[['🪨','**Explicativos (epítetos)**: cualidade **habitual** (pedra dura, xeo xeado, carbón negro).'],['🪑','**Especificativos**: cualidade **non habitual**, distingue (libro extenso, cadeira alta, fita longa).']],q:Array(8).fill(I('adx'))},
+ {t:'Explicativos e especificativos',img:'clas',f:[['🪨','**Explicativos (epítetos)**: cualidade **habitual** (pedra dura, xeo xeado, carbón negro).'],['🪑','**Especificativos**: cualidade **non habitual**, distingue (libro extenso, cadeira alta, fita longa).'],['🧠','Truco: explicativo = obvio (neve branca). Especificativo = distingue (cadeira alta).']],q:Array(8).fill(I('adx'))},
  {t:'Xénero e número',f:[['1️⃣','**Invariables**: unha forma para os dous xéneros (alumno/alumna intelixente).'],['2️⃣','**Variables**: forma distinta (casa nova, coche novo).']],q:Array(7).fill(I('adx'))},
  {t:'Os graos do adxectivo',img:'graos',f:[['➖','**Positivo**: caro.'],['⚖️','**Comparativo**: máis caro có teu (igualdade, superioridade, inferioridade).'],['🔝','**Superlativo**: carísimo.']],q:Array(9).fill(I('graos'))},
- {t:'Como se forma a comparación',img:'taboa',f:[['👤','Con **pronomes**: tan… **coma** / máis, menos… **ca** (tan alto coma ti).'],['🏃','Con **verbos**: tan… **como** / máis, menos… **do que** (máis fea do que parecía).'],['🔤','Con **outras partículas**: tan… como/coma / máis… ca/que.']],q:Array(10).fill(I('comp'))},
+ {t:'Como se forma a comparación',img:'taboa',f:[['👤','Con **pronomes**: tan… **coma** / máis, menos… **ca** (tan alto coma ti).'],['🏃','Con **verbos**: tan… **como** / máis, menos… **do que** (máis fea do que parecía).'],['🔤','Con **outras partículas**: tan… como/coma / máis… ca/que.'],['🧠','Truco: PRONOME → palabras curtas (coma, ca). VERBO → palabras longas (como, do que).']],q:Array(10).fill(I('comp'))},
  {t:'Contraccións: có, cá, cós, cás',f:[['➕','ca + o = **có** · ca + a = **cá**.'],['➕','ca + os = **cós** · ca + as = **cás**.'],['🔁','Tamén vale: ca o / que o.']],q:Array(8).fill(I('contr'))}
 ];
 DIB.clas=`<svg viewBox="0 0 330 150" role="img" aria-label="Adxectivos explicativos e especificativos"><g font-size="13">
@@ -1440,7 +1459,7 @@ DIB.corpo=corpoSVG({lab:Object.fromEntries(Object.keys(HS).map(k=>[k,corpoLab(k)
 
 
 const PRAISE=['Misión hecha.','Hecha. Has llegado hasta el final.','Bien: has seguido hasta acabar.','Otra menos.','Hecha. Cada misión cuenta.'];
-const RIGHT=['✓ ¡Sí!','✓ Correcto','✓ Eso es','✓ Muy bien'];
+const RIGHT=['✓ Exacto','✓ Bien visto','✓ Clavado','✓ Eso es'];
 const MOVES=[['🤸','10 saltos'],['🧍','Levántate y estira los brazos arriba'],['🚶','Da una vuelta y bebe agua'],['🏋️','5 sentadillas'],['🌀','Haz círculos con los hombros'],['🦩','A la pata coja: 10 segundos con cada pie']];
 const SESSION_GAP=2*3600*1000;
 let BREAK_SECS=30, OPT_DELAY=800, AUTO_NEXT=1100;
@@ -1493,13 +1512,13 @@ function home(){
   clearAll();R=null;freshSession();
   const a=nextAction();
   shell(`<button class="av-home" id="av-open" aria-label="Mi muñeco">${avatarSVG(gLoad().av,52)}<b>⭐ ${gStars()}</b></button><p class="small">${a.small}</p><h1>${a.title}</h1><p class="small">${a.sub}</p>
-    <button class="go" id="go">Empezar</button><button class="alt" id="exh">📝 Exame tipo: exercicios para escribir</button>${dots()}
+    <button class="go" id="go">Empezar</button><button class="alt" id="vxh">🧠 Vocabulario a tope</button><button class="alt" id="exh">📝 Exame tipo: exercicios para escribir</button>${dots()}
     <div class="foot no-print"><a class="link" href="../index.html">Asignaturas</a><button class="link" id="l-map">Ver misiones</button><button class="link" id="l-che">📒 Apuntes</button><button class="link" id="l-xc">🧍 Xogo do corpo</button><button class="link" id="l-exm">📝 Exame tipo</button><button class="link" id="l-jg">🎮 Juego</button>${ligaOn()?'<button class="link" id="l-lg">🏆 Clasificación</button>':''}<button class="link" id="l-par">Para padres</button>${window.parent!==window?'<button class="link" id="l-desk">Volver al escritorio</button>':''}</div>`,{exit:false});
   popIndex=null;
   const g=document.getElementById('go');g.onclick=a.fn;g.focus({preventScroll:true});
   document.getElementById('l-jg').onclick=()=>openGame(home);const llg=document.getElementById('l-lg');if(llg)llg.onclick=()=>openLeague(home);
   document.getElementById('av-open').onclick=()=>openAvatarEditor(home);
-  document.getElementById('l-map').onclick=map;document.getElementById('l-che').onclick=cheat;document.getElementById('l-xc').onclick=xogoMenu;document.getElementById('l-exm').onclick=exameMenu;document.getElementById('exh').onclick=exameMenu;document.getElementById('l-par').onclick=parents;
+  document.getElementById('l-map').onclick=map;document.getElementById('l-che').onclick=cheat;document.getElementById('l-xc').onclick=xogoMenu;document.getElementById('l-exm').onclick=exameMenu;document.getElementById('exh').onclick=exameMenu;document.getElementById('vxh').onclick=vocMenu;document.getElementById('l-par').onclick=parents;
   const ld=document.getElementById('l-desk');if(ld)ld.onclick=()=>window.parent.postMessage('cerrar-misiones','*');
   keyH=e=>{if(e.key==='Enter'){e.preventDefault();a.fn();}};
 }
@@ -1669,9 +1688,9 @@ function simEnd(){
 function map(){
   clearAll();
   shell(`<div class="page"><h2>Misiones</h2>${M.map((m,i)=>`<button class="mrow ${S.done[i]?'d':''}" data-i="${i}"><span class="s">${S.done[i]?'✓':''}</span>${i+1}. ${m.t}</button>`).join('')}
-   <button class="mrow" id="exm"><span class="s">📝</span>Exame tipo: exercicios para escribir</button><button class="mrow" id="ap"><span class="s">📒</span>Apuntes completos</button><button class="mrow" id="xc"><span class="s">🧍</span>Xogos do corpo</button><button class="mrow" id="sim"><span class="s">📝</span>Simulacro de examen</button>${wrongIds().length?`<button class="mrow" id="rv"><span class="s">🔁</span>Repasar lo que costó (${wrongIds().length})</button>`:''}</div>`);
+   <button class="mrow" id="vxm"><span class="s">🧠</span>Vocabulario a tope: tarxetas e parellas</button><button class="mrow" id="exm"><span class="s">📝</span>Exame tipo: exercicios para escribir</button><button class="mrow" id="ap"><span class="s">📒</span>Apuntes completos</button><button class="mrow" id="xc"><span class="s">🧍</span>Xogos do corpo</button><button class="mrow" id="sim"><span class="s">📝</span>Simulacro de examen</button>${wrongIds().length?`<button class="mrow" id="rv"><span class="s">🔁</span>Repasar lo que costó (${wrongIds().length})</button>`:''}</div>`);
   document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>ready(()=>lesson(+b.dataset.i)));
-  document.getElementById('sim').onclick=()=>ready(simIntro);document.getElementById('ap').onclick=cheat;document.getElementById('exm').onclick=exameMenu;document.getElementById('xc').onclick=xogoMenu;
+  document.getElementById('sim').onclick=()=>ready(simIntro);document.getElementById('ap').onclick=cheat;document.getElementById('exm').onclick=exameMenu;document.getElementById('vxm').onclick=vocMenu;document.getElementById('xc').onclick=xogoMenu;
   const v=document.getElementById('rv');if(v)v.onclick=()=>ready(startReview);
 }
 function cheat(){
@@ -1720,13 +1739,13 @@ function cheat(){
    <h4>Árbores froiteiras</h4>
    ${tb(ARB.map(([a,f])=>[a,f]))}
    <p class="small">Ollo, son masculinos: <b>o</b> marmeleiro, <b>o</b> limoeiro, <b>o</b> castiñeiro, <b>o</b> pexegueiro, <b>o</b> albaricoqueiro, <b>o</b> melocotoeiro, <b>o</b> plataneiro e <b>o</b> carballo.</p>
-   <h4>Femininos en galego (ollo, en castelán son distintos)</h4><p class="lst">${FEMS.map(w=>'a '+w).join(' · ')}</p>
-   <h4>Masculinos en galego</h4><p class="lst">${MASCS.map(w=>'o '+w).join(' · ')}</p>`)}
+   <h4>Femininos en galego (ollo, en castelán son distintos)</h4><p class="small">🧠 ${TRUCO_FEM}</p><p class="lst">${FEMS.map(w=>'a '+w).join(' · ')}</p>
+   <h4>Masculinos en galego</h4><p class="small">🧠 ${TRUCO_MASC}</p><p class="lst">${MASCS.map(w=>'o '+w).join(' · ')}</p>`)}
   ${sec('voc','⭐ Vocabulario: as formas de ser',`<p>Palabras para dicir como é unha persoa. As que van separadas por « / » significan o mesmo.</p>
-   ${tb(VOC.map(v=>[v[0],v[1]]))}`)}
+   ${tb(VOC.map(v=>[v[0],v[1]+(TR(v[0])?'<br><span class="small">🧠 '+TR(v[0])+'</span>':'')]))}`)}
   ${sec('ud1','Unidade 1: palabras e sílabas',`
-   <h4>Animais: crías, machos e voces</h4>${tb(ANIM.map(v=>[v[0],v[1]]))}
-   <h4>Expresións</h4>${tb(EXPR.map(e=>[e[0],e[1]]))}
+   <h4>Animais: crías, machos e voces</h4>${tb(ANIM.map(v=>[v[0],v[1]+(TR(v[0])?'<br><span class="small">🧠 '+TR(v[0])+'</span>':'')]))}
+   <h4>Expresións</h4>${tb(EXPR.map(e=>[e[0],e[1]+'<br><span class="small">🧠 '+TRUCO[e[0]]+'</span>']))}
    <h4>Lexemas e morfemas</h4>
    ${tb([['Lexema','a parte que leva o significado: <b>amig</b>-as'],['Morfemas flexivos','xénero e número: amig-<b>a</b>-<b>s</b>'],['Prefixo (derivativo)','diante do lexema: <b>des</b>interesado, <b>anti</b>ácido, <b>pre</b>escolar, <b>in</b>navegable'],['Sufixo (derivativo)','detrás do lexema: pian<b>ista</b>, ferrol<b>án</b>, navega<b>ble</b>']])}
    <h4>Simples, derivadas e compostas</h4>
@@ -1760,7 +1779,7 @@ function cheat(){
      ['Contables / non contables','Contables: pódense contar (nariz, home). Non contables: non se contan por unidades (auga, azucre, sal, cervexa).'],
      ['Individuais / colectivos','Individuais: en singular nomean un só ser (mozo). Colectivos: en singular nomean un conxunto (mocidade).']])}`)}
   ${sec('cor','Vocabulario: o corpo',`<div class="dib">${corpoSVG({lab:Object.fromEntries(Object.keys(HS).map(k=>[k,corpoLab(k)]))})}</div>
-   ${tb(CORPO.map(c=>[cNom(c[0]),c[1]+` <span class="small">(${c[2]})</span>`]))}
+   ${tb(CORPO.map(c=>[cNom(c[0]),c[1]+` <span class="small">(${c[2]})</span>`+(TR(c[0])?'<br><span class="small">🧠 '+TR(c[0])+'</span>':'')]))}
    <button class="go no-print" id="ap-xogo">🧍 Xogar co corpo</button>`)}
 
   ${sec('adx','O adxectivo e a comparación',`
@@ -1774,6 +1793,61 @@ function cheat(){
   document.getElementById('pr').onclick=()=>window.print();
   document.getElementById('ap-xogo').onclick=xogoMenu;
   document.querySelectorAll('.apidx a').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});});
+}
+
+/* ===== Vocabulario a tope: tarxetas e parellas ===== */
+const VSETS={
+ ser:{t:'😎 As formas de ser',it:()=>VOC.map(v=>[v[0],v[1],TR(v[0])])},
+ anim:{t:'🐑 Animais e expresións',it:()=>ANIM.map(v=>[v[0],v[1],TR(v[0])]).concat(EXPR.map(e=>[e[0],e[1],TRUCO[e[0]]]))},
+ corpo:{t:'🦵 O corpo',it:()=>CORPO.map(c=>[cNom(c[0]),c[1]+' ('+c[2]+')',TR(c[0])])},
+ xen:{t:'⚧ O ou A?',it:()=>FEMS.map(w=>[w.replace(/ \(.*\)/,''),'A '+w+' (feminino)',TRUCO_FEM]).concat(MASCS.map(w=>[w,'O '+w+' (masculino)',TRUCO_MASC]))}
+};
+function vocMenu(){
+  clearAll();
+  shell(`<div class="page"><h2>🧠 Vocabulario a tope</h2><p class="small">O vocabulario das tres unidades. Cada palabra trae un truco para lembrala.</p>
+   <h3>🃏 Tarxetas</h3><p class="small">Le a palabra, pensa o significado e dálle a volta. As que non sabías volven saír.</p>
+   ${Object.entries(VSETS).map(([k,v])=>`<button class="mrow" data-c="${k}"><span class="s">🃏</span>${v.t}</button>`).join('')}
+   <h3>🔗 Parellas</h3><p class="small">Une cada palabra co seu significado, contra o reloxo.</p>
+   ${Object.entries(VSETS).filter(([k])=>k!=='xen').map(([k,v])=>`<button class="mrow" data-u="${k}"><span class="s">🔗</span>${v.t}</button>`).join('')}</div>`);
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>vocCartas(b.dataset.c));
+  document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>vocUne(b.dataset.u));
+}
+function vocCartas(k){
+  clearAll();
+  const all=sh(VSETS[k].it());let cola=all.slice(0,12),sabia=0,feitas=0;const tot=cola.length;
+  const fin=()=>{if(sabia)gAward(Math.max(1,Math.round(sabia/3)),30);
+    shell(`<div class="page"><h2>${sabia===tot?'🔥 Todas á primeira':'✅ Feito'}</h2><p class="small">Á primeira: <b>${sabia} de ${tot}</b></p><button class="go" id="re">Outras 12</button><button class="alt" id="mn">Volver</button></div>`);
+    document.getElementById('re').onclick=()=>vocCartas(k);document.getElementById('mn').onclick=vocMenu;};
+  const mal=new Set();
+  const paso=()=>{
+    if(!cola.length)return fin();
+    const [w,d,t]=cola[0];let volta=false;
+    shell(`<p class="small">${VSETS[k].t} · quedan ${cola.length}</p><div class="carta" id="ct" role="button" tabindex="0"><div class="cw">${w}</div><div class="cd" hidden>${d}${t?`<div class="ctr">🧠 ${t}</div>`:''}</div><div class="ch small">Toca para darlle a volta</div></div><div class="cbt" id="cb" hidden><button class="alt" id="no">❌ Non a sabía</button><button class="go" id="si">✅ Sabíaa</button></div>`,{pct:Math.round(feitas/(tot+mal.size)*100),say:w});
+    const ct=document.getElementById('ct');
+    const xira=()=>{if(volta)return;volta=true;ct.classList.add('v');ct.querySelector('.cd').hidden=false;ct.querySelector('.ch').hidden=true;document.getElementById('cb').hidden=false;};
+    ct.onclick=xira;ct.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();xira();}};
+    document.getElementById('si').onclick=()=>{if(!mal.has(w))sabia++;feitas++;gNota(true);ding(true);cola.shift();paso();};
+    document.getElementById('no').onclick=()=>{mal.add(w);gNota(false);const c=cola.shift();cola.splice(Math.min(3,cola.length),0,c);paso();};
+    keyH=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!volta)xira();}else if(volta&&e.key==='ArrowRight')document.getElementById('si').click();else if(volta&&e.key==='ArrowLeft')document.getElementById('no').click();};
+  };paso();
+}
+function vocUne(k){
+  clearAll();
+  const all=sh(VSETS[k].it()).slice(0,18),rondas=[];for(let j=0;j<all.length;j+=6)rondas.push(all.slice(j,j+6));
+  let r=0,ok1=0;const t0=Date.now();
+  const ronda=()=>{
+    if(r>=rondas.length){const sg=Math.round((Date.now()-t0)/1000);if(ok1)gAward(Math.max(1,Math.round(ok1/3)),30);
+      shell(`<div class="page"><h2>${ok1===all.length?'🔥 Perfecto':'✅ Feito'}</h2><p class="small">Parellas á primeira: <b>${ok1} de ${all.length}</b> · Tempo: <b>${sg} s</b></p><button class="go" id="re">Outra vez</button><button class="alt" id="mn">Volver</button></div>`);
+      document.getElementById('re').onclick=()=>vocUne(k);document.getElementById('mn').onclick=vocMenu;return;}
+    const it=rondas[r],ds=sh(it);let sel=null,feitos=0;const mal={};
+    shell(`<p class="small">${VSETS[k].t} · ronda ${r+1} de ${rondas.length}: toca a palabra e despois o significado</p><div class="une"><div>${it.map((c,j)=>`<button class="uw" data-j="${j}">${c[0]}</button>`).join('')}</div><div>${ds.map(c=>`<button class="ud" data-w="${it.indexOf(c)}">${c[1]}</button>`).join('')}</div></div><div id="fb"></div>`,{pct:Math.round(r/rondas.length*100)});
+    document.querySelectorAll('.uw').forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;document.querySelectorAll('.uw').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.j;});
+    document.querySelectorAll('.ud').forEach(b=>b.onclick=()=>{if(sel===null||b.classList.contains('ok'))return;const w=document.querySelector(`.uw[data-j="${sel}"]`);
+      if(+b.dataset.w===sel){b.classList.add('ok');w.classList.remove('sel');w.classList.add('ok');ding(true);gNota(true);if(!mal[sel])ok1++;feitos++;
+        const t=it[sel][2];document.getElementById('fb').innerHTML=t?`<div class="fb ok" role="status"><strong>${it[sel][0]}</strong> 🧠 ${t}</div>`:'';sel=null;
+        if(feitos===it.length)later(()=>{r++;ronda();},1400);}
+      else{mal[sel]=1;ding(false);gNota(false);b.classList.add('no');later(()=>b.classList.remove('no'),500);}});
+  };ronda();
 }
 /* ===== Xogo do corpo ===== */
 function xogoMenu(){
