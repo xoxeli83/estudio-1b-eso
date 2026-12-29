@@ -179,7 +179,7 @@ html{padding-top:var(--nf)!important}
 .scrim{padding-top:calc(var(--nf) + 12px)!important}
 @media(max-width:340px){#menu-fijo a{font-size:12px;gap:3px}}
 @media print{#menu-fijo{display:none!important}html{padding-top:0!important}}
-</style><nav id="menu-fijo" aria-label="Menú"><a href="../index.html" data-p="index">🏠 Inicio</a><a href="../calendario.html" data-p="calendario">📅 Calendario</a><a href="../juego.html" data-p="juego">🎮 Jugar</a><a href="../juego.html#clasificacion" data-p="juego">🏆 Liga</a></nav><script>(function(){var p=(location.pathname.split('/').pop()||'index.html').replace('.html','');document.querySelectorAll('#menu-fijo a').forEach(function(a){if(p===a.dataset.p&&p!=='juego'){a.setAttribute('aria-current','page');}if(p==='juego'&&a.dataset.p==='juego'){a.onclick=function(e){e.preventDefault();location.href=a.getAttribute('href');location.reload();};}});var n=document.getElementById('menu-fijo');if(n&&!n.querySelector('.mf-yo')){var h=(n.querySelector('a').getAttribute('href')||'').replace('index.html','');var ap='';try{var j=JSON.parse(localStorage.getItem('tema2.juego'))||{};ap=j.liga&&j.liga.apodo||'';}catch(e){}var y=document.createElement('a');y.className='mf-yo';y.href=h+'acceso.html';y.textContent='👤 '+(ap||'Entrar');y.title=ap?'Juegas como '+ap:'Entrar o crear cuenta';y.style.cssText='flex:0 1 auto;max-width:34%;display:block;line-height:38px;text-align:center;text-overflow:ellipsis';if(p==='acceso')y.setAttribute('aria-current','page');n.appendChild(y);}})();</script><script>(function(){var K='sb_publishable_5HAc9CN8Wab4n-vyEaeDaA_5hdRvYnX',U='https://jokivxfiowvrxwllefor.supabase.co/rest/v1/rpc/s_vivo',tk='';try{var j=JSON.parse(localStorage.getItem('tema2.juego'))||{};tk=j.liga&&j.liga.token||'';}catch(e){}var n=document.getElementById('menu-fijo');if(n&&window.innerWidth<430)n.querySelectorAll('a[data-p]').forEach(function(a){var t=a.textContent.trim();a.title=t;a.setAttribute('aria-label',t.replace(/^\S+\s*/,''));a.textContent=t.split(' ')[0];});if(!tk||!n||!window.fetch)return;var NOM={matematicas:'Matemáticas',lengua:'Lengua','lingua-galega':'Galego',ingles:'Inglés',frances:'Francés',bioloxia:'Bioloxía',xeografia:'Xeografía',tecnologia:'Tecnología',plastica:'Plástica',ef:'Educación física'};var p=(location.pathname.split('/').pop()||'index.html').replace('.html','');function donde(){if(p==='juego')return '🎮 Jugando';if(p==='carrera')return '🏎️ En la carrera';if(p==='calendario')return '📅 Calendario';if(window.G_SUBJ)return '📚 '+(NOM[window.G_SUBJ]||window.G_SUBJ);return '🏠 En la web';}var b=document.createElement('a');b.href='#';b.className='mf-on';b.textContent='🟢';b.title='Amigos conectados';b.setAttribute('aria-expanded','false');b.style.cssText='flex:0 0 auto;padding:0 9px';var yo=n.querySelector('.mf-yo');n.insertBefore(b,yo||null);var box=document.createElement('div');box.id='mf-onbox';box.setAttribute('role','dialog');box.setAttribute('aria-label','Amigos conectados');box.style.cssText='display:none;position:fixed;top:calc(var(--nf) + 6px);right:8px;z-index:10001;background:#fff;color:#17203a;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:12px 16px;min-width:220px;max-width:calc(100vw - 16px);max-height:70vh;overflow:auto;font:15px/1.4 Verdana,"Segoe UI",system-ui,sans-serif';document.body.appendChild(box);var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};function pinta(L){var o=L.filter(function(x){return !x.yo;}).length;b.textContent='🟢 '+o;b.title=o===1?'1 amigo conectado':o+' amigos conectados';box.innerHTML='<div style="font-weight:700;font-size:16px;margin-bottom:6px">🟢 Amigos conectados</div>'+(o?'':'<div style="color:#667;margin-bottom:4px">Ahora no hay nadie más.</div>')+L.map(function(x){return '<div style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid #e3e8f0"><b>'+esc(x.apodo)+(x.yo?' (tú)':'')+'</b><span style="color:#556;white-space:nowrap">'+esc(x.donde)+'</span></div>';}).join('');}b.onclick=function(e){e.preventDefault();var v=box.style.display==='none';box.style.display=v?'block':'none';b.setAttribute('aria-expanded',v?'true':'false');if(v)ping();};document.addEventListener('click',function(e){if(box.style.display!=='none'&&!box.contains(e.target)&&e.target!==b)box.style.display='none';});document.addEventListener('keydown',function(e){if(e.key==='Escape')box.style.display='none';});function ping(){if(document.hidden)return;fetch(U,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_token:tk,p_donde:donde()})}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.lista)pinta(d.lista);}).catch(function(){});}setTimeout(ping,1500);setInterval(ping,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)ping();});})();</script><script src="../lectura-facil.js"></script><!--/menu-->
+</style><nav id="menu-fijo" aria-label="Menú"><a href="../index.html" data-p="index">🏠 Inicio</a><a href="../calendario.html" data-p="calendario">📅 Calendario</a><a href="../juego.html" data-p="juego">🎮 Jugar</a><a href="../juego.html#clasificacion" data-p="juego">🏆 Liga</a></nav><script>(function(){var p=(location.pathname.split('/').pop()||'index.html').replace('.html','');document.querySelectorAll('#menu-fijo a').forEach(function(a){if(p===a.dataset.p&&p!=='juego'){a.setAttribute('aria-current','page');}if(p==='juego'&&a.dataset.p==='juego'){a.onclick=function(e){e.preventDefault();location.href=a.getAttribute('href');location.reload();};}});var n=document.getElementById('menu-fijo');if(n&&!n.querySelector('.mf-yo')){var h=(n.querySelector('a').getAttribute('href')||'').replace('index.html','');var ap='';try{var j=JSON.parse(localStorage.getItem('tema2.juego'))||{};ap=j.liga&&j.liga.apodo||'';}catch(e){}var y=document.createElement('a');y.className='mf-yo';y.href=h+'acceso.html';y.textContent='👤 '+(ap||'Entrar');y.title=ap?'Juegas como '+ap:'Entrar o crear cuenta';y.style.cssText='flex:0 1 auto;max-width:34%;display:block;line-height:38px;text-align:center;text-overflow:ellipsis';if(p==='acceso')y.setAttribute('aria-current','page');n.appendChild(y);}})();</script><script>(function(){var K='sb_publishable_5HAc9CN8Wab4n-vyEaeDaA_5hdRvYnX',U='https://jokivxfiowvrxwllefor.supabase.co/rest/v1/rpc/s_vivo',tk='';try{var j=JSON.parse(localStorage.getItem('tema2.juego'))||{};tk=j.liga&&j.liga.token||'';}catch(e){}var n=document.getElementById('menu-fijo');if(n&&window.innerWidth<430)n.querySelectorAll('a[data-p]').forEach(function(a){var t=a.textContent.trim();a.title=t;a.setAttribute('aria-label',t.replace(/^\S+\s*/,''));a.textContent=t.split(' ')[0];});if(!tk||!n||!window.fetch)return;var NOM={matematicas:'Matemáticas',lengua:'Lengua','lingua-galega':'Galego',ingles:'Inglés',frances:'Francés',bioloxia:'Bioloxía',xeografia:'Xeografía',tecnologia:'Tecnología',plastica:'Plástica',ef:'Educación física'};var p=(location.pathname.split('/').pop()||'index.html').replace('.html','');function donde(){if(p==='juego')return '🎮 Jugando';if(p==='carrera')return '🏎️ En la carrera';if(p==='calendario')return '📅 Calendario';if(window.G_SUBJ)return '📚 '+(NOM[window.G_SUBJ]||window.G_SUBJ);return '🏠 En la web';}var b=document.createElement('a');b.href='#';b.className='mf-on';b.textContent='🟢';b.title='Amigos conectados';b.setAttribute('aria-expanded','false');b.style.cssText='flex:0 0 auto;padding:0 9px';var yo=n.querySelector('.mf-yo');n.insertBefore(b,yo||null);var box=document.createElement('div');box.id='mf-onbox';box.setAttribute('role','dialog');box.setAttribute('aria-label','Amigos conectados');box.style.cssText='display:none;position:fixed;top:calc(var(--nf) + 6px);right:8px;z-index:10001;background:#fff;color:#17203a;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:12px 16px;min-width:220px;max-width:calc(100vw - 16px);max-height:70vh;overflow:auto;font:15px/1.4 Verdana,"Segoe UI",system-ui,sans-serif';document.body.appendChild(box);var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};function pinta(L){var o=L.filter(function(x){return !x.yo;}).length;b.textContent='🟢 '+o;b.title=o===1?'1 amigo conectado':o+' amigos conectados';box.innerHTML='<div style="font-weight:700;font-size:16px;margin-bottom:6px">🟢 Amigos conectados</div>'+(o?'':'<div style="color:#667;margin-bottom:4px">Ahora no hay nadie más.</div>')+L.map(function(x){return '<div style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid #e3e8f0"><b>'+esc(x.apodo)+(x.yo?' (tú)':'')+'</b><span style="color:#556;white-space:nowrap">'+esc(x.donde)+'</span></div>';}).join('');}b.onclick=function(e){e.preventDefault();var v=box.style.display==='none';box.style.display=v?'block':'none';b.setAttribute('aria-expanded',v?'true':'false');if(v)ping();};document.addEventListener('click',function(e){if(box.style.display!=='none'&&!box.contains(e.target)&&e.target!==b)box.style.display='none';});document.addEventListener('keydown',function(e){if(e.key==='Escape')box.style.display='none';});function ping(){if(document.hidden)return;fetch(U,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_token:tk,p_donde:donde()})}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.lista)pinta(d.lista);}).catch(function(){});}setTimeout(ping,1500);setInterval(ping,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)ping();});})();</script><script src="../lectura-facil.js"></script><script src="../tarxetas.js"></script><!--/menu-->
 <script src="../musica/lista.js"></script>
 <main id="app" aria-live="polite"></main>
 <script>
@@ -1015,8 +1015,48 @@ const M=[
  {t:'De decimal a fracción',f:[['⬆️','Arriba, el número **sin coma**.'],['⬇️','Abajo, un **1 con tantos ceros** como decimales.'],['✂️','0,75 = {75/100} = **{3/4}**: simplifica.']],q:[I('decFrac'),I('decFrac'),I('decSimp')]}
 ];
 
+window.TRUCOS_M={
+ 'Partes de un decimal':'La **coma** es la frontera: a la izquierda enteros; a la derecha **D-C-M** (décimas, centésimas, milésimas), en orden alfabético.',
+ 'Leer y descomponer':'Lee lo de después de la coma y nombra **la última cifra**: 3,45 → 45 **centésimas** (el 5 está en las centésimas).',
+ 'La recta numérica':'Entre dos enteros hay **10 rayitas**: cada una es una décima.',
+ 'Comparar decimales':'**Iguala con ceros**: 0,5 vs 0,45 → 0,50 > 0,45.',
+ 'Truncar y redondear':'**Truncar** = cortar con tijera ✂️. **Redondear**: mira la cifra de al lado; **5 o más, sube**.',
+ 'Por 10, 100 y 1.000':'Cuenta los **ceros** = saltos de la coma. × → coma a la **derecha**; : → a la **izquierda**.',
+ 'Sumar y restar':'**Coma debajo de coma**, como una fila de soldados 💂.',
+ 'Multiplicar decimales':'Multiplica **sin comas** y al final pon tantos decimales como sumen los dos números.',
+ 'Operaciones combinadas':'Orden **PaPo-MuDi-SuRe**: Paréntesis, Potencias, × y :, + y −.',
+ 'Decimal entre natural':'Divide normal y, al bajar la **primera cifra decimal**, pon la coma en el cociente.',
+ 'Dividir entre un decimal':'**Fuera comas del divisor**: mueve la coma en los **dos** números los mismos lugares.',
+ 'De fracción a decimal':'Una fracción **es una división**: arriba entre abajo.',
+ 'Tipos de decimales':'**Exacto** se acaba. **Periódico puro**: repite desde la coma. **Mixto**: tiene una «cola» antes de repetir.',
+ 'De decimal a fracción':'Exacto: el número **sin coma** entre **1 y tantos ceros como decimales** (0,25 = {25/100}).'
+};
+window.TARX={
+ conc:{t:'📘 Conceptos de decimales',it:[
+  ['Décima','1 entre 10 = **0,1**','1ª cifra tras la coma.'],
+  ['Centésima','1 entre 100 = **0,01**','2ª cifra tras la coma.'],
+  ['Milésima','1 entre 1.000 = **0,001**','3ª cifra tras la coma. D-C-M.'],
+  ['Truncar','**Cortar** las cifras que sobran, sin mirar nada más.','Tijera ✂️.'],
+  ['Redondear','Mirar la cifra siguiente: si es **5 o más, sube** una.','5 o más, sube.'],
+  ['Decimal exacto','Tiene un número **finito** de decimales: 0,75','Se acaba.'],
+  ['Periódico puro','Repite **justo después de la coma**: 0,333…','Repite desde el principio.'],
+  ['Periódico mixto','Tiene cifras que **no se repiten** antes del periodo: 0,1666…','Tiene «cola».'],
+  ['Periodo','Las cifras que **se repiten**.','Lo que va bajo el arco.'],
+  ['Anteperiodo','Las cifras decimales que van **antes** del periodo y no se repiten.','ANTE = antes.']]},
+ reglas:{t:'⚙️ Cómo se opera',it:[
+  ['3,45 × 100','= **345**: coma 2 lugares a la derecha','Dos ceros, dos saltos.'],
+  ['3,45 : 10','= **0,345**: coma 1 lugar a la izquierda','Un cero, un salto.'],
+  ['2,5 + 1,25','= **3,75**: coma debajo de coma','Fila de soldados.'],
+  ['1,2 × 0,3','12 × 3 = 36 → **0,36** (1 + 1 = 2 decimales)','Multiplica sin comas, cuenta decimales.'],
+  ['4,8 : 0,2','= 48 : 2 = **24**','Fuera comas del divisor.'],
+  ['{3/4} en decimal','3 : 4 = **0,75**','Fracción = división.'],
+  ['0,25 en fracción','{25/100} = **{1/4}**','Sin coma, entre 1 y dos ceros.'],
+  ['Redondear 2,46 a las décimas','**2,5** (el 6 sube el 4)','5 o más, sube.'],
+  ['Comparar 0,5 y 0,45','**0,5** es mayor (0,50 > 0,45)','Iguala con ceros.']]}
+};
+tarxInit();
 const PRAISE=['Misión hecha.','Hecha. Has llegado hasta el final.','Bien: has seguido hasta acabar.','Otra menos.','Hecha. Cada misión cuenta.'];
-const RIGHT=['✓ ¡Sí!','✓ Correcto','✓ Eso es','✓ Muy bien'];
+const RIGHT=['✓ Exacto','✓ Bien visto','✓ Clavado','✓ Eso es'];
 const MOVES=[['🤸','10 saltos'],['🧍','Levántate y estira los brazos arriba'],['🚶','Da una vuelta y bebe agua'],['🏋️','5 sentadillas'],['🌀','Haz círculos con los hombros'],['🦩','A la pata coja: 10 segundos con cada pie']];
 const SESSION_GAP=2*3600*1000;
 let BREAK_SECS=30, OPT_DELAY=800, AUTO_NEXT=1100;
@@ -1069,10 +1109,10 @@ function home(){
   clearAll();R=null;freshSession();
   const a=nextAction();
   shell(`<button class="av-home" id="av-open" aria-label="Mi muñeco">${avatarSVG(gLoad().av,52)}<b>⭐ ${gStars()}</b></button><p class="small">${a.small}</p><h1>${a.title}</h1><p class="small">${a.sub}</p>
-    <button class="go" id="go">Empezar</button>${dots()}
+    <button class="go" id="go">Empezar</button><button class="alt" id="txh">🧠 Tarjetas y trucos</button>${dots()}
     <div class="foot no-print"><a class="link" href="../index.html">Asignaturas</a><button class="link" id="l-map">Ver misiones</button><button class="link" id="l-che">Chuleta</button><button class="link" id="l-jg">🎮 Juego</button>${ligaOn()?'<button class="link" id="l-lg">🏆 Clasificación</button>':''}<button class="link" id="l-par">Para padres</button>${window.parent!==window?'<button class="link" id="l-desk">Volver al escritorio</button>':''}</div>`,{exit:false});
   popIndex=null;
-  const g=document.getElementById('go');g.onclick=a.fn;g.focus({preventScroll:true});
+  const g=document.getElementById('go');g.onclick=a.fn;document.getElementById('txh').onclick=tarxMenu;g.focus({preventScroll:true});
   document.getElementById('l-jg').onclick=()=>openGame(home);const llg=document.getElementById('l-lg');if(llg)llg.onclick=()=>openLeague(home);
   document.getElementById('av-open').onclick=()=>openAvatarEditor(home);
   document.getElementById('l-map').onclick=map;document.getElementById('l-che').onclick=cheat;document.getElementById('l-par').onclick=parents;
@@ -1245,9 +1285,9 @@ function simEnd(){
 function map(){
   clearAll();
   shell(`<div class="page"><h2>Misiones</h2>${M.map((m,i)=>`<button class="mrow ${S.done[i]?'d':''}" data-i="${i}"><span class="s">${S.done[i]?'✓':''}</span>${i+1}. ${m.t}</button>`).join('')}
-   <button class="mrow" id="sim"><span class="s">📝</span>Simulacro de examen</button>${wrongIds().length?`<button class="mrow" id="rv"><span class="s">🔁</span>Repasar lo que costó (${wrongIds().length})</button>`:''}</div>`);
+   <button class="mrow" id="txm"><span class="s">🧠</span>🧠 Tarjetas y trucos</button><button class="mrow" id="sim"><span class="s">📝</span>Simulacro de examen</button>${wrongIds().length?`<button class="mrow" id="rv"><span class="s">🔁</span>Repasar lo que costó (${wrongIds().length})</button>`:''}</div>`);
   document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>ready(()=>lesson(+b.dataset.i)));
-  document.getElementById('sim').onclick=()=>ready(simIntro);
+  document.getElementById('txm').onclick=tarxMenu;document.getElementById('sim').onclick=()=>ready(simIntro);
   const v=document.getElementById('rv');if(v)v.onclick=()=>ready(startReview);
 }
 function cheat(){
