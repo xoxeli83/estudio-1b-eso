@@ -181,7 +181,7 @@ label.cfg{display:block;margin:10px 0}
 .ap{margin:18px 0 26px}.ap h3{border-bottom:3px solid var(--line);padding-bottom:4px}.ap h4{margin:14px 0 6px}.ap td{vertical-align:top}.lst{line-height:1.8}
 .apidx{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.apidx a{background:var(--tint);color:var(--main);border-radius:20px;padding:6px 12px;text-decoration:none;font-weight:700;font-size:15px}
 @media(max-width:520px){.une{grid-template-columns:1fr 1.5fr}.uw,.ud{font-size:15px;padding:8px}}
-</style>
+.uw.fx,.ud.fx{border-color:#e0892b!important;background:#fff1e0!important;color:#7a4a12!important;opacity:.75;pointer-events:none}</style>
 </head>
 <body><!--menu--><style>
 :root{--nf:calc(46px + env(safe-area-inset-top,0px))}
@@ -1659,17 +1659,20 @@ function xogoUne(){
   const all=shuffle(CORPO),rondas=[];for(let j=0;j<all.length;j+=6)rondas.push(all.slice(j,j+6));
   if(rondas.length>1&&rondas[rondas.length-1].length<3){const u=rondas.pop();rondas[rondas.length-1].push(...u);}
   let r=0,ok1=0,t0=Date.now();
-  const ronda=()=>{
+  const fallos=[];const ronda=()=>{
     if(r>=rondas.length){if(ok1)gAward(Math.max(1,Math.round(ok1/3)),30);
-      shell(`<div class="page"><h2>🏆 ¡Feito!</h2><p class="small">Parellas á primeira: <b>${ok1} de ${all.length}</b></p><button class="go" id="re">Outra vez</button><button class="alt" id="mn">Outros xogos</button></div>`);
+      shell(`<div class="page"><h2>🏆 ¡Feito!</h2><p class="small">Parellas á primeira: <b>${ok1} de ${all.length}</b></p>${fallos.length?`<h3>Repasa estas</h3><table>${fallos.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td></tr>`).join('')}</table>`:''}<button class="go" id="re">Outra vez</button><button class="alt" id="mn">Outros xogos</button></div>`);
       document.getElementById('re').onclick=xogoUne;document.getElementById('mn').onclick=xogoMenu;return;}
-    const it=rondas[r],ds=shuffle(it);let sel=null,feitos=0;const mal={};
-    shell(`<p class="small">Ronda ${r+1} de ${rondas.length}: toca unha palabra e despois o seu significado</p><div class="une"><div>${it.map((c,j)=>`<button class="uw" data-j="${j}">${cNom(c[0])}</button>`).join('')}</div><div>${ds.map(c=>`<button class="ud" data-w="${it.indexOf(c)}">${c[1]}</button>`).join('')}</div></div><div id="fb"></div>`,{pct:Math.round(r/rondas.length*100)});
-    document.querySelectorAll('.uw').forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;document.querySelectorAll('.uw').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.j;});
-    document.querySelectorAll('.ud').forEach(b=>b.onclick=()=>{if(sel===null||b.classList.contains('ok'))return;const w=document.querySelector(`.uw[data-j="${sel}"]`);
+    const it=rondas[r],ds=shuffle(it);let sel=null,feitos=0,bloq=false;const mal={};
+    shell(`<p class="small">Ronda ${r+1} de ${rondas.length}: toca unha palabra e despois o seu significado. Pensa antes: se fallas, esa parella queda fallada.</p><div class="une"><div>${it.map((c,j)=>`<button class="uw" data-j="${j}">${cNom(c[0])}</button>`).join('')}</div><div>${ds.map(c=>`<button class="ud" data-w="${it.indexOf(c)}">${c[1]}</button>`).join('')}</div></div><div id="fb"></div>`,{pct:Math.round(r/rondas.length*100)});
+    document.querySelectorAll('.uw').forEach(b=>b.onclick=()=>{if(bloq||b.classList.contains('ok')||b.classList.contains('fx'))return;document.querySelectorAll('.uw').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.j;});
+    document.querySelectorAll('.ud').forEach(b=>b.onclick=()=>{if(bloq||sel===null||b.classList.contains('ok')||b.classList.contains('fx'))return;const w=document.querySelector(`.uw[data-j="${sel}"]`);
       if(+b.dataset.w===sel){b.classList.add('ok');w.classList.remove('sel');w.classList.add('ok');ding(true);gNota(true);if(!mal[sel])ok1++;feitos++;sel=null;
         if(feitos===it.length){document.getElementById('fb').innerHTML='<div class="fb ok" role="status"><strong>Ronda feita.</strong></div>';later(()=>{r++;ronda();},1000);}}
-      else{mal[sel]=1;ding(false);gNota(false);b.classList.add('no');later(()=>b.classList.remove('no'),500);}});
+      else{const j=sel;mal[j]=1;fallos.push(it[j]);ding(false);gNota(false);b.classList.add('no');later(()=>b.classList.remove('no'),700);
+        const cb=document.querySelector(`.ud[data-w="${j}"]`);w.classList.remove('sel');w.classList.add('fx');cb.classList.add('fx');feitos++;sel=null;bloq=true;
+        document.getElementById('fb').innerHTML=`<div class="fb no" role="status"><strong>✗ Esa non. Esta parella queda fallada:</strong> ${it[j][0]} = ${it[j][1]}</div>`;
+        later(()=>{bloq=false;if(feitos===it.length){r++;ronda();}},2200);}});
   };ronda();
 }
 /* ===== Exame tipo: os exercicios que entran (escribir, non tipo test) ===== */
