@@ -24,5 +24,5 @@
     var ref=n.querySelector('.mf-on')||n.querySelector('.mf-yo');n.insertBefore(b,ref||null);}
   aplica();
   /* Modo foco: rexistro de saídas e premios por concentración (só nas páxinas de estudo) */
-  if(!window.__foco){window.__foco=1;window.FOCO_ESTUDIO=src.indexOf('../')===0;var fs=d.createElement('script');fs.src=src.replace(/lectura-facil\.js.*$/,'foco.js');(d.head||h).appendChild(fs);}
+  if(!window.__foco){window.__foco=1;window.FOCO_ESTUDIO_PAG=src.indexOf('../')===0;window.FOCO_ESTUDIO=window.FOCO_ESTUDIO_PAG;var fs=d.createElement('script');fs.src=src.replace(/lectura-facil\.js.*$/,'foco.js');(d.head||h).appendChild(fs);}
 })();

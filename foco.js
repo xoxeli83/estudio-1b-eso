@@ -92,11 +92,39 @@
   function aviso(){var s=load();if(s.visto===hoy())return;s.visto=hoy();save(s);
     ov('<h2>👁️ Modo foco activado</h2><ul><li>Si sales a otra página o app, <b>queda anotado</b> (hora y tiempo fuera) y tus padres lo ven.</li><li>Si aguantas concentrado, ganas <b>⭐ extra</b>: a los 10, 20, 30 y 45 min.</li><li>Retos seguidos sin salir y días seguidos de foco también dan premio.</li><li>¿Necesitas aire? <b>☕ Pausa</b> de 5 min en el botón 👁️ cuando lleves 15 min.</li></ul>',[['Entendido, a por ello',null]]);}
 
+
+  /* ---- Anti-trampas: pensar antes de contestar, leer los fallos y escribir de verdad ---- */
+  var EST_PAG=!!window.FOCO_ESTUDIO_PAG,bloqHasta=0;
+  function aviso2(t){toast(t);}
+  function antiTrampas(){
+    try{if(typeof OPT_DELAY!=='undefined'&&OPT_DELAY<1600)OPT_DELAY=1600;}catch(e){}
+    /* pegar texto: no */
+    ['paste','drop'].forEach(function(ev){d.addEventListener(ev,function(e){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')){e.preventDefault();aviso2('✍️ Aquí hay que escribirlo tú, sin pegar.');}},true);});
+    /* tras un fallo: unos segundos para leer la explicación */
+    d.addEventListener('click',function(e){if(Date.now()<bloqHasta){var b=e.target.closest&&e.target.closest('#fb button,#nx,.go');if(b){e.preventDefault();e.stopImmediatePropagation();}}},true);
+    d.addEventListener('keydown',function(e){if(Date.now()<bloqHasta&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();}},true);
+    /* ver el modelo solo después de escribir algo de verdad */
+    d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#ok');if(!b)return;var ta=d.querySelector('textarea#ans');if(ta&&ta.value.trim().replace(/\s+/g,' ').length<15){e.preventDefault();e.stopImmediatePropagation();aviso2('✍️ Escribe primero tu respuesta (al menos una frase).');ta.focus();}},true);
+    var norm=function(x){return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/<[^>]+>/g,' ').replace(/[^a-z0-9ñ]+/g,' ').trim();};
+    function parecido(resp,modelo){var m=norm(modelo).split(' ').filter(function(w){return w.length>=4;});if(!m.length)return 1;var r=' '+norm(resp)+' ',u={},n=0,t=0;m.forEach(function(w){if(u[w])return;u[w]=1;t++;if(r.indexOf(' '+w.slice(0,Math.max(4,w.length-2)))>=0)n++;});return n/t;}
+    var vistos=new WeakSet();
+    new MutationObserver(function(){
+      var no=d.querySelector('.fb.no');
+      if(no&&!vistos.has(no)){vistos.add(no);bloqHasta=Date.now()+2500;var bs=d.querySelectorAll('#fb button,#nx');bs.forEach(function(b){b.style.opacity='.45';});setTimeout(function(){bs.forEach(function(b){b.style.opacity='';});},2500);}
+      var ae=d.querySelector('.autoev');
+      if(ae&&!vistos.has(ae)){vistos.add(ae);var ta=d.querySelector('textarea#ans')||d.querySelector('#ans'),mo=d.querySelector('.modelo');
+        if(ta&&mo){var p=parecido(ta.value,mo.textContent),sb=d.getElementById('sb'),sr=d.getElementById('sr');
+          if(p<.3&&sb){sb.disabled=true;sb.style.opacity='.4';if(sr&&p<.15){sr.disabled=true;sr.style.opacity='.4';}
+            var nota=d.createElement('p');nota.className='small';nota.textContent='🔎 Tu respuesta se parece poco al modelo ('+Math.round(p*100)+' %). Para marcar «Bien» tiene que incluir las ideas clave.';ae.parentNode.insertBefore(nota,ae);}}}
+      d.querySelectorAll('button').forEach(function(b){if(vistos.has(b))return;if(b.textContent.trim()==='¡Hecho!'||b.textContent.trim()==='Feito!'||b.textContent.trim()==='¡Feito!'){vistos.add(b);var s=45,lab=b.textContent.trim();b.disabled=true;b.textContent=lab+' ('+s+')';var iv=setInterval(function(){s--;if(!b.isConnected){clearInterval(iv);return;}if(s<=0){clearInterval(iv);b.disabled=false;b.textContent=lab;}else b.textContent=lab+' ('+s+')';},1000);}});
+    }).observe(d.body,{childList:true,subtree:true});
+  }
   function init(){
     var n=d.getElementById('menu-fijo');
     if(n){btn=d.createElement('a');btn.href='#';btn.id='foco-btn';btn.setAttribute('role','button');btn.setAttribute('aria-label','Modo foco');
       btn.onclick=function(e){e.preventDefault();panel();};var ref=n.querySelector('.mf-lf')||n.querySelector('.mf-on')||n.querySelector('.mf-yo');n.insertBefore(btn,ref||null);}
     pinta();
+    if(EST_PAG)antiTrampas();
     if(!ESTUDIO)return;
     envuelve();setTimeout(envuelve,1500);
     setInterval(tick,1000);
