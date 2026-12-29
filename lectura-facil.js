@@ -1,6 +1,7 @@
 /* Modo lectura fácil: letra máis grande e clara, máis espazo entre liñas e letras.
    Actívase co botón «Aa» do menú. Gárdase neste navegador. */
 (function(){
+  var cs=document.currentScript,src=cs?cs.getAttribute('src')||'':'';
   var K='lectura-facil',on=false,d=document,h=d.documentElement;
   try{on=localStorage.getItem(K)==='1';}catch(e){}
   var css=
@@ -22,4 +23,6 @@
     b.onclick=function(e){e.preventDefault();on=!on;try{localStorage.setItem(K,on?'1':'0');}catch(x){}aplica();};
     var ref=n.querySelector('.mf-on')||n.querySelector('.mf-yo');n.insertBefore(b,ref||null);}
   aplica();
+  /* Modo foco: rexistro de saídas e premios por concentración (só nas páxinas de estudo) */
+  if(!window.__foco){window.__foco=1;window.FOCO_ESTUDIO=src.indexOf('../')===0;var fs=d.createElement('script');fs.src=src.replace(/lectura-facil\.js.*$/,'foco.js');(d.head||h).appendChild(fs);}
 })();
