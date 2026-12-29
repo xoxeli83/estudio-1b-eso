@@ -174,7 +174,7 @@ label.cfg{display:block;margin:10px 0}
 .uw,.ud{background:#fff;border:3px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;font-size:18px;line-height:1.25;min-height:52px}
 .uw{font-weight:800}.uw.sel{border-color:var(--main);background:var(--tint)}.uw.ok,.ud.ok{background:var(--okbg);border-color:var(--ok);opacity:.75}.ud.no{background:var(--nobg);border-color:var(--no)}
 @media(max-width:520px){.uw,.ud{font-size:15px;padding:8px}}
-.res{line-height:1.7;background:#fff8e1;color:#222;border-radius:14px;padding:12px 12px 12px 30px;margin:8px 0 16px}.res li{margin:2px 0}.resh{margin:10px 0 2px}</style>
+.res{line-height:1.7;background:#fff8e1;color:#222;border-radius:14px;padding:12px 12px 12px 30px;margin:8px 0 16px}.res li{margin:2px 0}.resh{margin:10px 0 2px}.uw.fx,.ud.fx{border-color:#e0892b!important;background:#fff1e0!important;color:#7a4a12!important;opacity:.75;pointer-events:none}</style>
 </head>
 <body><!--menu--><style>
 :root{--nf:calc(46px + env(safe-area-inset-top,0px))}
@@ -1398,17 +1398,20 @@ function une(tipo){
   const all=sh(src),rondas=[];for(let j=0;j<all.length;j+=6)rondas.push(all.slice(j,j+6));
   if(rondas.length>1&&rondas[rondas.length-1].length<3){const u=rondas.pop();rondas[rondas.length-1].push(...u);}
   let r=0,ok1=0;
-  const ronda=()=>{
+  const fallos=[];const ronda=()=>{
     if(r>=rondas.length){if(ok1)gAward(Math.max(1,Math.round(ok1/3)),30);
-      shell(`<div class="page"><h2>🏆 ¡Muy bien!</h2><p class="small">Parejas a la primera: <b>${ok1} de ${all.length}</b></p><button class="go" id="re">Otra vez</button><button class="alt" id="mn">Otros juegos</button></div>`);
+      shell(`<div class="page"><h2>🏆 ¡Muy bien!</h2><p class="small">Parejas a la primera: <b>${ok1} de ${all.length}</b></p>${fallos.length?`<h3>Repasa estas</h3><table>${fallos.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td></tr>`).join('')}</table>`:''}<button class="go" id="re">Otra vez</button><button class="alt" id="mn">Otros juegos</button></div>`);
       document.getElementById('re').onclick=()=>une(tipo);document.getElementById('mn').onclick=uneMenu;return;}
-    const it=rondas[r],ds=sh(it);let sel=null,feitos=0;const mal={};
-    shell(`<p class="small">Ronda ${r+1} de ${rondas.length}: toca una palabra y después su pareja</p><div class="une"><div>${it.map((c,j)=>`<button class="uw" data-j="${j}">${c[0]}</button>`).join('')}</div><div>${ds.map(c=>`<button class="ud" data-w="${it.indexOf(c)}">${c[1]}</button>`).join('')}</div></div><div id="fb"></div>`,{pct:Math.round(r/rondas.length*100)});
-    document.querySelectorAll('.uw').forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;document.querySelectorAll('.uw').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.j;});
-    document.querySelectorAll('.ud').forEach(b=>b.onclick=()=>{if(sel===null||b.classList.contains('ok'))return;const w=document.querySelector(`.uw[data-j="${sel}"]`);
+    const it=rondas[r],ds=sh(it);let sel=null,feitos=0,bloq=false;const mal={};
+    shell(`<p class="small">Ronda ${r+1} de ${rondas.length}: toca una palabra y después su pareja. Piensa antes: si fallas, esa pareja queda fallada.</p><div class="une"><div>${it.map((c,j)=>`<button class="uw" data-j="${j}">${c[0]}</button>`).join('')}</div><div>${ds.map(c=>`<button class="ud" data-w="${it.indexOf(c)}">${c[1]}</button>`).join('')}</div></div><div id="fb"></div>`,{pct:Math.round(r/rondas.length*100)});
+    document.querySelectorAll('.uw').forEach(b=>b.onclick=()=>{if(bloq||b.classList.contains('ok')||b.classList.contains('fx'))return;document.querySelectorAll('.uw').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.j;});
+    document.querySelectorAll('.ud').forEach(b=>b.onclick=()=>{if(bloq||sel===null||b.classList.contains('ok')||b.classList.contains('fx'))return;const w=document.querySelector(`.uw[data-j="${sel}"]`);
       if(+b.dataset.w===sel){b.classList.add('ok');w.classList.remove('sel');w.classList.add('ok');ding(true);gNota(true);if(!mal[sel])ok1++;feitos++;sel=null;
         if(feitos===it.length){document.getElementById('fb').innerHTML='<div class="fb ok" role="status"><strong>¡Bien!</strong></div>';later(()=>{r++;ronda();},900);}}
-      else{mal[sel]=1;ding(false);gNota(false);b.classList.add('no');later(()=>b.classList.remove('no'),500);}});
+      else{const j=sel;mal[j]=1;fallos.push(it[j]);ding(false);gNota(false);b.classList.add('no');later(()=>b.classList.remove('no'),700);
+        const cb=document.querySelector(`.ud[data-w="${j}"]`);w.classList.remove('sel');w.classList.add('fx');cb.classList.add('fx');feitos++;sel=null;bloq=true;
+        document.getElementById('fb').innerHTML=`<div class="fb no" role="status"><strong>✗ Esa no. Esta pareja queda fallada:</strong> ${it[j][0]} = ${it[j][1]}</div>`;
+        later(()=>{bloq=false;if(feitos===it.length){r++;ronda();}},2200);}});
   };ronda();
 }
 function parents(){
